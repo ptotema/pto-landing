@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТОО «АСКО» — Изготовление металлоконструкций, монтаж и аутсорсинг ПТО / ИКС в Алматы</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1e3a5f;
+      --steel: #334155;
+      --muted: #64748b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: #1e293b;
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--steel);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-tax {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #173b61 100%);
+      color: var(--white);
+      padding: 72px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 640px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 22px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      color: #fbbf24;
+    }
+    .metric span {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .hero-card h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 10px;
+    }
+    .hero-list {
+      list-style: none;
+    }
+    .hero-list li {
+      padding: 9px 0;
+      font-size: 14px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hero-list li::before {
+      content: "✓";
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 44px;
+    }
+    .section-head .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-head h2 {
+      font-size: 30px;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Two Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(15, 41, 66, 0.04);
+      border-top: 4px solid var(--navy);
+    }
+    .pillar-card.accent-top {
+      border-top-color: var(--accent);
+    }
+    .pillar-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .pillar-card.accent-top .pillar-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .pillar-card h3 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .pillar-card p {
+      color: var(--steel);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .check-list {
+      list-style: none;
+    }
+    .check-list li {
+      padding: 7px 0;
+      font-size: 14.5px;
+      color: #334155;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      gap: 10px;
+    }
+    .check-list li:last-child {
+      border-bottom: none;
+    }
+    .check-list li span.dot {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Pricing Tariffs */
+    .tariffs-bg {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .tariff-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tariff-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(15, 41, 66, 0.08);
+    }
+    .tariff-card.popular {
+      background: var(--white);
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .tariff-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .tariff-card h4 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .tariff-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .tariff-price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .tariff-desc {
+      font-size: 13.5px;
+      color: var(--steel);
+      margin: 14px 0 20px;
+      flex-grow: 1;
+    }
+
+    /* Interactive Calculator */
+    .calc-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 8px 30px rgba(15, 41, 66, 0.06);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #1e293b;
+      background: var(--white);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+    }
+    .calc-result {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .calc-result h4 {
+      font-size: 18px;
+      color: #fbbf24;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 10px;
+    }
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+    }
+    .res-line strong {
+      color: var(--white);
+    }
+    .res-total {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid rgba(255,255,255,0.25);
+    }
+    .res-total span {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .res-total strong {
+      font-size: 30px;
+      color: #fbbf24;
+    }
+    .calc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Gallery */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1.5px solid #cbd5e1;
+      background: var(--white);
+      color: var(--steel);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 41, 66, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f2942 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      border-bottom: 3px solid var(--accent);
+    }
+    .gallery-thumb.iks-theme {
+      background: linear-gradient(135deg, #134e4a 0%, #0f2942 100%);
+      border-bottom-color: #2dd4bf;
+    }
+    .gallery-thumb .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .gallery-thumb .spec {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .gallery-thumb.iks-theme .spec {
+      color: #5eead4;
+    }
+    .gallery-body {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .gallery-body h4 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .gallery-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .gallery-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--steel);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .step-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step-item h4 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .step-item p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Contact / CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 100%);
+      color: var(--white);
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .cta-form {
+      background: var(--white);
+      color: #1e293b;
+      padding: 32px;
+      border-radius: 14px;
+    }
+    .cta-form h3 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .form-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 13px 18px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .wa-float:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #091929;
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 13.5px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-flex strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 1024px) {
+      .tariffs-grid, .steps-grid, .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .pillars-grid, .calc-box, .cta-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .tariffs-grid, .steps-grid, .gallery-grid, .hero-metrics, .form-btns {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .wa-float span.wa-label {
+        display: none;
+      }
+      .wa-float {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo">АСКО</div>
+        <div class="brand-text">
+          <strong>ТОО «АСКО»</strong>
+          <span>Металлоконструкции • Монтаж • ПТО и ИКС</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#tariffs">Прайс ПТО / ИКС</a>
+        <a href="#calculator">Калькулятор МК</a>
+        <a href="#gallery">Работы и ИКС</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge-tax">СНР • Без НДС</span>
+        <a href="#contacts" class="btn btn-primary">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">Алматы и Республика Казахстан • ОКЭД 25.11 / 43.99 / 71.12</span>
+        <h1>Изготовление металлоконструкций и профессиональный аутсорсинг ПТО / ИКС</h1>
+        <p>
+          Помогаем строительным компаниям и подрядчикам закрывать объёмы без зависших актов:
+          берём на себя исполнительную документацию (АОСР, схемы, ВОР, ВИК) и изготавливаем
+          металлоконструкции в собственном цеху с готовым пакетом документов под ключ.
+        </p>
+        <div class="hero-btns">
+          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость МК / ПТО</a>
+          <a href="javascript:void(0)" onclick="openGeneralWhatsApp()" class="btn btn-whatsapp">Написать в WhatsApp</a>
+          <a href="#tariffs" class="btn btn-outline">Смотреть тарифы ИКС</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>100% ИКС</strong>
+            <span>Паспорта, сертификаты и АОСР к каждой партии</span>
+          </div>
+          <div class="metric">
+            <strong>Без НДС</strong>
+            <span>Работаем по СНР (упрощённая декларация РК)</span>
+          </div>
+          <div class="metric">
+            <strong>2 цикла</strong>
+            <span>Отработка замечаний технадзора включена</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Почему подрядчики работают с ТОО «АСКО»</h3>
+        <ul class="hero-list">
+          <li><strong>Разблокировка оплат:</strong> закрываем «хвосты» по исполнительной документации перед генподрядчиком и технадзором.</li>
+          <li><strong>Цех + ПТО в одних руках:</strong> от раскроя стали Ст3 и сварки до исполнительных схем и актов ВИК 2-го уровня.</li>
+          <li><strong>Прозрачные договоры:</strong> чёткие инженерно-технические формулировки (ОКЭД 71.12.1 и 25.11), официальные АВР и ЭСФ.</li>
+          <li><strong>Экономия на штате:</strong> услуги инженера ПТО обходятся дешевле содержания постоянного отдела.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Main Directions -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Два взаимосвязанных направления</span>
+        <h2>Закрываем техническую и производственную часть объекта</h2>
+        <p>Вы можете заказать ведение исполнительной документации отдельно либо передать нам изготовление и монтаж металлоконструкций с полным пакетом ИКС.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-badge">ОКЭД 71.12.1 • ОКЭД 71.20.9</span>
+          <h3>1. Аутсорсинг ПТО и исполнительной документации (ИКС)</h3>
+          <p>Берём на себя подготовку, систематизацию и защиту технической документации до подписания актов заказчиком и технадзором.</p>
+          <ul class="check-list">
+            <li><span class="dot">▪</span> Оформление актов освидетельствования скрытых работ (АОСР) и актов приёмки ответственных конструкций</li>
+            <li><span class="dot">▪</span> Разработка исполнительных геодезических и монтажных схем в AutoCAD / nanoCAD</li>
+            <li><span class="dot">▪</span> Ведение общих и специальных журналов (сварочных, антикоррозионных, бетонных работ)</li>
+            <li><span class="dot">▪</span> Подбор и реестр паспортов качества, сертификатов соответствия на прокат, метизы и ЛКМ</li>
+            <li><span class="dot">▪</span> Подсчёт и сверка объёмов по чертежам и ВОР, формирование накопительных ведомостей (КС-2 / АВР)</li>
+            <li><span class="dot">▪</span> Визуальный и измерительный контроль сварных соединений (ВИК) с выдачей заключения</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card accent-top">
+          <span class="pillar-badge">ОКЭД 25.11.1 / 25.11.2 • 25.61.0 • 43.99.9</span>
+          <h3>2. Изготовление и монтаж металлоконструкций</h3>
+          <p>Производим строительные и лёгкие металлоконструкции по чертежам КМ/КМД с антикоррозионной защитой и полным комплектом ИКС.</p>
+          <ul class="check-list">
+            <li><span class="dot">▪</span> Несущие каркасы зданий, фермы, балки, стойки, связи и фасонные элементы (сталь Ст3 / 09Г2С)</li>
+            <li><span class="dot">▪</span> Закладные детали, анкерные группы, лестницы, площадки обслуживания, ограждения и навесы</li>
+            <li><span class="dot">▪</span> Сборка модульных зданий, постов охраны, павильонов и сборно-разборных конструкций</li>
+            <li><span class="dot">▪</span> Зачистка, грунтование и двухслойная покраска антикоррозионными составами</li>
+            <li><span class="dot">▪</span> Специализированный монтаж на площадке заказчика с соблюдением допусков СНиП РК</li>
+            <li><span class="dot">▪</span> Передача готового комплекта ИКС (паспорта + сертификаты + схемы + ВИК) вместе с изделиями</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs Section -->
+  <section id="tariffs" class="tariffs-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Тарифная сетка ТОО «АСКО»</span>
+        <h2>Пакеты по ведению ПТО и подготовке ИКС</h2>
+        <p>Фиксированная стоимость без НДС. Возможен как разовый аудит под сдачу этапа, так и ежемесячное абонентское сопровождение.</p>
+      </div>
+
+      <div class="tariffs-grid">
+        <div class="tariff-card">
+          <div>
+            <div class="tariff-code">ТАРИФ ПТО-1</div>
+            <h4>«Старт / Разовое закрытие»</h4>
+            <div class="tariff-price">180 000 ₸ <small>/ комплект</small></div>
+            <p class="tariff-desc">Закрытие накопившихся «хвостов» по 1 разделу: до 15 АОСР, до 10 исполнительных схем, реестр сертификатов и сверка ВОР.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="selectTariffAndScroll('Тариф ПТО-1 «Старт / Разовое закрытие» (180 000 ₸)')" class="btn btn-primary" style="width:100%;">Выбрать пакет</a>
+        </div>
+
+        <div class="tariff-card">
+          <div>
+            <div class="tariff-code">ТАРИФ ПТО-2</div>
+            <h4>«Базовый дистанционный»</h4>
+            <div class="tariff-price">280 000 ₸ <small>/ месяц</small></div>
+            <p class="tariff-desc">Регулярное ведение 1 объекта по переданным замерам: АОСР, схемы, журналы работ, накопительная ведомость и снятие замечаний.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="selectTariffAndScroll('Тариф ПТО-2 «Базовый дистанционный» (280 000 ₸/мес)')" class="btn btn-primary" style="width:100%;">Выбрать пакет</a>
+        </div>
+
+        <div class="tariff-card popular">
+          <span class="popular-tag">Оптимальный</span>
+          <div>
+            <div class="tariff-code">ТАРИФ ПТО-3</div>
+            <h4>«Объектный с выездами»</h4>
+            <div class="tariff-price">420 000 ₸ <small>/ месяц</small></div>
+            <p class="tariff-desc">Полное сопровождение ПТО + 4 выезда инженера на объект в месяц (контрольные замеры, проверка сертификатов, акты ВИК).</p>
+          </div>
+          <a href="javascript:void(0)" onclick="selectTariffAndScroll('Тариф ПТО-3 «Объектный с выездами» (420 000 ₸/мес)')" class="btn btn-primary" style="width:100%;">Выбрать пакет</a>
+        </div>
+
+        <div class="tariff-card">
+          <div>
+            <div class="tariff-code">ТАРИФ ПТО-4</div>
+            <h4>«Под ключ под МК цеха»</h4>
+            <div class="tariff-price">95 000 ₸ <small>/ партия</small></div>
+            <p class="tariff-desc">Полный пакет ИКС на металлоконструкции нашего производства: паспорта качества, сертификаты на прокат, схемы и ВИК швов.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="selectTariffAndScroll('Тариф ПТО-4 «Под ключ под МК цеха» (95 000 ₸)')" class="btn btn-primary" style="width:100%;">Выбрать пакет</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section id="calculator">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Онлайн-оценка бюджета</span>
+        <h2>Предварительный расчёт стоимости металлоконструкций и ИКС</h2>
+        <p>Укажите ориентировочный тоннаж и набор опций, чтобы оценить бюджет заказа и сразу отправить расчёт в WhatsApp.</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="form-group">
+            <label for="calcType">Тип металлоконструкций:</label>
+            <select id="calcType" class="form-control" onchange="recalc()">
+              <option value="740000" data-name="Каркасы, фермы, балки (строительные МК)">Каркасы, фермы, балки (строительные МК) — от 740 000 ₸/т</option>
+              <option value="690000" data-name="Лёгкие МК, навесы, ограждения, лестницы">Лёгкие МК, навесы, ограждения, лестницы — от 690 000 ₸/т</option>
+              <option value="790000" data-name="Закладные детали, анкерные группы и нестандартные узлы">Закладные детали, анкерные группы и нестандартные узлы — от 790 000 ₸/т</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calcWeight">Ориентировочный вес конструкций (тонн):</label>
+            <input type="number" id="calcWeight" class="form-control" value="5" min="0.5" max="500" step="0.5" oninput="recalc()" />
+          </div>
+
+          <div class="form-group">
+            <label>Дополнительные работы и документация:</label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="optPaint" checked onchange="recalc()" />
+              <span>Антикоррозионная защита (зачистка + грунт-эмаль в 2 слоя)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="optMount" checked onchange="recalc()" />
+              <span>Специализированный монтаж на объекте заказчика</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="optIks" checked onchange="recalc()" />
+              <span>Полный пакет ИКС (паспорта, сертификаты, АОСР, схемы, акты ВИК)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <h4>Предварительная смета (без НДС)</h4>
+            <div class="res-line">
+              <span>Вес по чертежам КМ:</span>
+              <strong id="resWeight">5.0 т</strong>
+            </div>
+            <div class="res-line">
+              <span>Изготовление в цеху + покраска:</span>
+              <strong id="resFab">3 700 000 ₸</strong>
+            </div>
+            <div class="res-line">
+              <span>Монтаж на объекте:</span>
+              <strong id="resMount">550 000 ₸</strong>
+            </div>
+            <div class="res-line">
+              <span>Комплект ИКС + заключение ВИК:</span>
+              <strong id="resIks">95 000 ₸</strong>
+            </div>
+            <div class="res-line">
+              <span>Аванс 65% на запуск и металл:</span>
+              <strong id="resAdvance">2 824 250 ₸</strong>
+            </div>
+          </div>
+
+          <div class="res-total">
+            <span>Ориентировочная итоговая стоимость:</span>
+            <strong id="resTotal">4 345 000 ₸</strong>
+            <div class="calc-actions">
+              <button type="button" onclick="sendCalcToWhatsApp()" class="btn btn-whatsapp" style="width:100%;">
+                Отправить этот расчёт в WhatsApp
+              </button>
+              <a href="#contacts" class="btn btn-primary" style="width:100%;">Перейти к форме заявки</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="tariffs-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Примеры работ и документации</span>
+        <h2>Типовые проекты по металлоконструкциям, монтажу и ИКС</h2>
+        <p>Замените карточки-заглушки на реальные фотографии с вашего цеха, монтажных площадок и готовых комплектов исполнительной документации.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">Все проекты</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('mk', this)">Металлоконструкции и монтаж</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('iks', this)">ПТО и пакеты ИКС</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card" data-category="mk">
+          <div class="gallery-thumb">
+            <span class="tag">ФОТО С ЦЕХА / ОБЪЕКТА • МК</span>
+            <div class="spec">14,5 т • Ст3сп5 • RAL 7024</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Каркас складского павильона и фермы перекрытия</h4>
+              <p>Изготовление в цеху, двухслойное грунтование и окраска, доставка и монтаж с геодезической выверкой.</p>
+            </div>
+            <div class="gallery-meta">В комплекте: сертификаты проката, схемы, акты ВИК</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="mk">
+          <div class="gallery-thumb">
+            <span class="tag">ФОТО С ОБЪЕКТА • МОНТАЖ</span>
+            <div class="spec">510 м погонных • Антикоррозия</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Металлические ограждения, лестницы и закладные детали</h4>
+              <p>Серийное изготовление закладных узлов и секционных ограждений с установкой на объекте по графику.</p>
+            </div>
+            <div class="gallery-meta">Срок изготовления: от 7 рабочих дней по авансу</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="iks">
+          <div class="gallery-thumb iks-theme">
+            <span class="tag">ДОКУМЕНТАЦИЯ • ПТО / ИКС</span>
+            <div class="spec">38 АОСР • 24 схемы • Реестр</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Закрытие исполнительной документации перед технадзором</h4>
+              <p>Восстановление и комплектация полного пакета ИКС по металлоконструкциям и общестрою для разблокировки оплаты.</p>
+            </div>
+            <div class="gallery-meta">Сдача: электронный архив + прошитые тома</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="mk">
+          <div class="gallery-thumb">
+            <span class="tag">ФОТО С ЦЕХА • МОДУЛИ</span>
+            <div class="spec">6000 × 2450 мм + терраса</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Лёгкие металлические каркасы и модульные блоки</h4>
+              <p>Силовые каркасы из профильных труб для баз отдыха, административных и хозяйственных построек.</p>
+            </div>
+            <div class="gallery-meta">Подготовка под обшивку сэндвич-панелями / деревом</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="iks">
+          <div class="gallery-thumb iks-theme">
+            <span class="tag">КОНТРОЛЬ СВАРКИ • ВИК</span>
+            <div class="spec">ВИК сварных швов + ВОР</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Проверка объёмов по чертежам и контроль сварных швов</h4>
+              <p>Сверка факта с проектной ВОР, выявление дополнительных работ и оформление протоколов/заключений по сварке.</p>
+            </div>
+            <div class="gallery-meta">Снижение рисков возврата актов КС-2 / АВР</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="iks">
+          <div class="gallery-thumb iks-theme">
+            <span class="tag">АБОНЕНТ ПТО • СОПРОВОЖДЕНИЕ</span>
+            <div class="spec">Ежемесячное ведение ПТО</div>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h4>Удалённое и выездное сопровождение строительного подрядчика</h4>
+              <p>Систематизация журналов работ, паспортов материалов, графиков закрытия и защита объёмов перед генподрядчиком.</p>
+            </div>
+            <div class="gallery-meta">Экономия на ФОТ и рабочем месте инженера</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Steps -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Порядок работы</span>
+        <h2>4 понятных шага от заявки до подписанного АВР</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <h4>Анализ чертежей и ВОР</h4>
+          <p>Изучаем раздел КМ/КМД или текущее состояние ИКС на объекте, фиксируем объёмы, сроки и стоимость в Приложении к договору.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <h4>Договор и запуск</h4>
+          <p>Подписываем договор без НДС (СНР). По цеховым заказам закупаем сертифицированный прокат по авансу 65% и запускаем раскрой.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <h4>Производство и сбор ИКС</h4>
+          <p>Изготавливаем и монтируем металлоконструкции, параллельно формируя АОСР, исполнительные схемы, журналы и акты ВИК.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <h4>Сдача технадзору и АВР</h4>
+          <p>Передаём изделия и прошитый/электронный пакет ИКС по реестру, отрабатываем замечания технадзора и закрываем АВР в ИС ЭСФ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section id="contacts" class="cta-section">
+    <div class="container cta-grid">
+      <div>
+        <span class="hero-tag">Готовы к работе на объектах РК</span>
+        <h2 style="font-size:32px; margin-bottom:14px;">Нужно закрыть ИКС или рассчитать металлоконструкции?</h2>
+        <p style="color:#cbd5e1; margin-bottom:24px;">
+          Оставьте контакты на сайте или напишите напрямую в WhatsApp — инженер ПТО или начальник цеха
+          проверит ведомость объёмов и подготовит коммерческое предложение.
+        </p>
+        <div style="font-size:15px; line-height:2; margin-bottom:20px;">
+          <div><strong>Компания:</strong> ТОО «АСКО» (г. Алматы, Республика Казахстан)</div>
+          <div><strong>Налоговый режим:</strong> СНР на основе упрощённой декларации (без НДС)</div>
+          <div><strong>Телефон / WhatsApp:</strong> +7 (700) 000-00-00</div>
+          <div><strong>E-mail для чертежей (DWG/PDF):</strong> info@asko-kz.kz</div>
+        </div>
+        <a href="javascript:void(0)" onclick="openGeneralWhatsApp()" class="btn btn-whatsapp">
+          Открыть чат в WhatsApp
+        </a>
+      </div>
+
+      <div class="cta-form">
+        <h3>Запросить расчёт или консультацию инженера</h3>
+        <form id="leadForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label for="leadName">Ваше имя / организация</label>
+            <input type="text" id="leadName" class="form-control" placeholder="Например: ТОО «СтройМонтаж»" required />
+          </div>
+          <div class="form-group">
+            <label for="leadPhone">Телефон или WhatsApp</label>
+            <input type="tel" id="leadPhone" class="form-control" placeholder="+7 (7__) ___-__-__" required />
+          </div>
+          <div class="form-group">
+            <label for="leadTask">Что требуется выполнить?</label>
+            <select id="leadTask" class="form-control">
+              <option value="Аутсорсинг ПТО / закрытие исполнительной документации (ИКС)">Аутсорсинг ПТО / закрытие исполнительной документации (ИКС)</option>
+              <option value="Изготовление и монтаж металлоконструкций + пакет ИКС">Изготовление и монтаж металлоконструкций + пакет ИКС</option>
+              <option value="Комплексное сопровождение объекта (ПТО + МК)">Комплексное сопровождение объекта (ПТО + МК)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="leadComment">Комментарий / выбранный тариф или смета</label>
+            <input type="text" id="leadComment" class="form-control" placeholder="Например: 5 т каркас, нужен пакет ИКС" />
+          </div>
+          <div class="form-btns">
+            <button type="submit" class="btn btn-primary" style="font-size:14px;">Сохранить заявку</button>
+            <button type="button" onclick="sendFormToWhatsApp()" class="btn btn-whatsapp" style="font-size:14px;">Отправить в WhatsApp</button>
+          </div>
+          <p id="formMsg" style="margin-top:12px; font-size:13px; color:#0f766e; font-weight:700; display:none;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>ТОО «АСКО»</strong> • Изготовление металлоконструкций, специализированный монтаж и инженерно-техническое сопровождение (ПТО / ИКС).
+      </div>
+      <div>
+        © 2026 г. Алматы, Республика Казахстан. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="javascript:void(0)" onclick="openGeneralWhatsApp()" class="wa-float" title="Написать в WhatsApp">
+    <span>💬</span>
+    <span class="wa-label">WhatsApp</span>
+  </a>
+
+  <script>
+    // Замените на ваш номер WhatsApp в международном формате без "+" и пробелов (например: 77011234567)
+    const WHATSAPP_PHONE = "77000000000";
+
+    let lastCalcData = {
+      typeName: "",
+      weight: 5,
+      paint: true,
+      mount: true,
+      iks: true,
+      advance: 0,
+      total: 0
+    };
+
+    function fmtKzt(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    }
+
+    function recalc() {
+      const selectEl = document.getElementById("calcType");
+      const baseRate = parseFloat(selectEl.value) || 740000;
+      const typeName = selectEl.options[selectEl.selectedIndex].getAttribute("data-name") || selectEl.value;
+      const weight = Math.max(0.1, parseFloat(document.getElementById("calcWeight").value) || 1);
+      const hasPaint = document.getElementById("optPaint").checked;
+      const hasMount = document.getElementById("optMount").checked;
+      const hasIks = document.getElementById("optIks").checked;
+
+      const effectiveRate = hasPaint ? baseRate : (baseRate - 35000);
+      const fabSum = effectiveRate * weight;
+      const mountSum = hasMount ? (110000 * weight) : 0;
+      const iksSum = hasIks ? 95000 : 0;
+      const total = fabSum + mountSum + iksSum;
+      const advance = total * 0.65;
+
+      lastCalcData = {
+        typeName,
+        weight,
+        paint: hasPaint,
+        mount: hasMount,
+        iks: hasIks,
+        advance,
+        total
+      };
+
+      document.getElementById("resWeight").textContent = weight.toFixed(1) + " т";
+      document.getElementById("resFab").textContent = fmtKzt(fabSum);
+      document.getElementById("resMount").textContent = fmtKzt(mountSum);
+      document.getElementById("resIks").textContent = fmtKzt(iksSum);
+      document.getElementById("resAdvance").textContent = fmtKzt(advance);
+      document.getElementById("resTotal").textContent = fmtKzt(total);
+    }
+
+    function openWhatsAppWithText(message) {
+      const url = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openGeneralWhatsApp() {
+      openWhatsAppWithText("Здравствуйте, ТОО «АСКО»! Нужна консультация по металлоконструкциям или аутсорсингу ПТО / ИКС.");
+    }
+
+    function sendCalcToWhatsApp() {
+      recalc();
+      const opts = [
+        lastCalcData.paint ? "покраска (грунт-эмаль в 2 слоя)" : "без покраски",
+        lastCalcData.mount ? "монтаж на объекте" : "без монтажа",
+        lastCalcData.iks ? "полный пакет ИКС и ВИК" : "без пакета ИКС"
+      ].join(", ");
+
+      const text =
+        "Здравствуйте, ТОО «АСКО»! Хочу уточнить расчёт:\n" +
+        "• Изделия: " + lastCalcData.typeName + "\n" +
+        "• Вес: " + lastCalcData.weight.toFixed(1) + " т\n" +
+        "• Опции: " + opts + "\n" +
+        "• Предварительная смета (без НДС): " + fmtKzt(lastCalcData.total) + "\n" +
+        "• Аванс 65%: " + fmtKzt(lastCalcData.advance);
+
+      openWhatsAppWithText(text);
+    }
+
+    function selectTariffAndScroll(tariffLabel) {
+      document.getElementById("leadTask").value = "Аутсорсинг ПТО / закрытие исполнительной документации (ИКС)";
+      document.getElementById("leadComment").value = tariffLabel;
+      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendFormToWhatsApp() {
+      const name = document.getElementById("leadName").value.trim() || "не указано";
+      const phone = document.getElementById("leadPhone").value.trim() || "не указан";
+      const task = document.getElementById("leadTask").value;
+      const comment = document.getElementById("leadComment").value.trim();
+
+      let text =
+        "Новая заявка с сайта ТОО «АСКО»:\n" +
+        "• Имя / компания: " + name + "\n" +
+        "• Телефон / WhatsApp: " + phone + "\n" +
+        "• Направление: " + task;
+
+      if (comment) {
+        text += "\n• Комментарий: " + comment;
+      }
+
+      openWhatsAppWithText(text);
+    }
+
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.querySelectorAll(".gallery-card").forEach((card) => {
+        const match = category === "all" || card.getAttribute("data-category") === category;
+        card.style.display = match ? "flex" : "none";
+      });
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const msg = document.getElementById("formMsg");
+      msg.textContent = "Данные заявки заполнены. Нажмите «Отправить в WhatsApp» для быстрой отправки сообщения.";
+      msg.style.display = "block";
+    }
+
+    recalc();
+  </script>
+</body>
+</html>
