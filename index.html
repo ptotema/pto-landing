@@ -316,4 +316,57 @@
         <div class="grid-2">
           <article class="card">
             <span class="tag">Статус и ИКС</span>
-            <h3>Перильные ограждения (327 п.м. /
+            <h3>Перильные ограждения (327 п.м. / 109 секций)</h3>
+            <p>Поэтапное изготовление, складирование партиями на базе ТОО «ASKOKZ», закрытие АВР и перенос СМР/покраски на сезон.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Типовой кейс</span>
+            <h3>Узлы ВК / ЭСН / ОВ с пакетом ИКС</h3>
+            <p>Поставка закладных, гильз и опорных рам вместе с сертификатами, схемами отметок и актами скрытых работ до бетонирования.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <strong>ТОО «ASKOKZ»</strong>
+          <p style="margin:8px 0 0;">Производство узлов ВК, ЭСН, ОВ, МК и сопровождение исполнительной документации (ИКС).</p>
+          <p style="margin:8px 0 0;font-size:13px;">© 2026 ТОО «ASKOKZ». Все права защищены.</p>
+        </div>
+        <form class="card" style="color:var(--ink);" onsubmit="event.preventDefault(); alert('Заявка сформирована. Отправьте ВОР в WhatsApp или на почту.');">
+          <h3 style="margin-top:0;">Отправить ВОР или запрос на ИКС</h3>
+          <input type="text" placeholder="Имя и компания (генподрядчик / ПТО)" required />
+          <input type="text" placeholder="Телефон или WhatsApp" required />
+          <button class="btn btn-primary" type="submit" style="width:100%;">Запросить КП и состав ИКС</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/77XXXXXXXXX" target="_blank" rel="noopener">WhatsApp · ИКС</a>
+
+  <script>
+    const secEl = document.getElementById('section');
+    const weightEl = document.getElementById('weight');
+    const iksEl = document.getElementById('iksLevel');
+    const totalEl = document.getElementById('calcTotal');
+    const breakdownEl = document.getElementById('calcBreakdown');
+
+    function calc() {
+      const rate = Number(secEl.selectedOptions[0].dataset.rate);
+      const kg = Math.max(0, Number(weightEl.value) || 0);
+      const iks = Number(iksEl.selectedOptions[0].dataset.iks);
+      const metal = rate * kg;
+      const total = metal + iks;
+      totalEl.textContent = total.toLocaleString('ru-RU') + ' ₸';
+      breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ИКС: ${iks.toLocaleString('ru-RU')} ₸`;
+    }
+    [secEl, weightEl, iksEl].forEach(el => el.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
