@@ -440,36 +440,7 @@ header nav a:hover { color: #ffffff; }</style>
 
   <a class="wa-float" href="https://wa.me/77021124355" target="_blank" rel="noopener">WhatsApp · ПТО</a>
 
-  const ptoModalPrice = document.getElementById('ptoModalPrice');
 
-document.querySelectorAll('#scope .card, #tariffs .card').forEach((card) => {
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('role', 'button');
-  const openModal = () => {
-    const tag = card.querySelector('.tag')?.textContent.trim() || 'Раздел';
-    const title = card.querySelector('h3')?.textContent.trim() || '';
-    const paragraphs = Array.from(card.querySelectorAll('p')).map(p => p.textContent.trim());
-    const isTariff = Boolean(card.closest('#tariffs'));
-    const priceText = isTariff ? (paragraphs[0] || '') : '';
-    const descText = isTariff ? (paragraphs[1] || '') : (paragraphs[0] || '');
-
-    const key = card.classList.contains('card--esn') ? 'esn'
-      : card.classList.contains('card--ov') ? 'ov'
-      : card.classList.contains('card--mk') ? 'mk' : 'vk';
-    activeSectionKey = key;
-
-    ptoModalTitle.textContent = `${tag} — ${title}`;
-    ptoModalPrice.textContent = priceText ? `Ориентир: ${priceText}` : '';
-    ptoModalDesc.textContent = descText;
-
-    const msg = `Здравствуйте! Принимаю условия оферты ТОО «ASKOKZ» и запрашиваю КП/счёт: ${tag} — ${title}${priceText ? ` (${priceText})` : ''}.`;
-    ptoWaLink.href = `https://wa.me/77021124355?text=${encodeURIComponent(msg)}`;
-    ptoModal.classList.add('is-open');
-  };
-  card.addEventListener('click', openModal);
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
-  });
 });<script>
     const secEl = document.getElementById('section');
     const weightEl = document.getElementById('weight');
