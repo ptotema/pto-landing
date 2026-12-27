@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ТОО «ASKOKZ» — Узлы ВК, ЭСН, ОВ и металлоконструкции с пакетом ПТО</title>
-  <meta name="description" content="Изготовление узлов ВК, ЭСН, ОВ и металлоконструкций с полным пакетом ИКС (АОСР, схемы, паспорта, журналы, ВИК) и аутсорсинг ПТО для подрядчиков в Казахстане." />
+  <meta name="description" content="Изготовление узлов ВК, ЭСН, ОВ и металлоконструкций с полным пакетом ПТО (АОСР, схемы, паспорта, журналы, ВИК) и аутсорсинг ПТО для подрядчиков в Казахстане." />
   <meta property="og:title" content="ТОО «ASKOKZ» — Производство · Инжиниринг · ПТО" />
   <meta property="og:description" content="Конструкции и исполнительная документация без «хвостов» для закрытия АВР и КС-2." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='%230f2744'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2328a8d8' stroke-width='2'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f4f7fb;
       --surface: #ffffff;
       --ink: #0f2744;
       --muted: #4b5d73;
@@ -18,6 +18,11 @@
       --accent-2: #28a8d8;
       --line: #dce4ee;
       --dark: #0e1d30;
+
+      --vk-bg: #eef7ff;   --vk-bd: #9ecdf5;   --vk-fg: #0b5394;
+      --esn-bg: #fff8e7;  --esn-bd: #f3d078;  --esn-fg: #8a5a00;
+      --ov-bg: #eafaf1;   --ov-bd: #9be0b8;   --ov-fg: #146c43;
+      --mk-bg: #f4efff;   --mk-bd: #cdb8ff;   --mk-fg: #522785;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -32,7 +37,7 @@
 
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,.94);
+      background: rgba(255,255,255,.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -53,29 +58,41 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #155884; }
-    .btn-ghost { background: #eef3f9; color: var(--ink); }
+    .btn-ghost { background: #e8f1fa; color: var(--ink); border: 1px solid #c9ddf2; }
 
-    .hero { padding: 56px 0 40px; }
+    .hero {
+      padding: 52px 0 40px;
+      background: linear-gradient(135deg, #e9f3fc 0%, #f4f7fb 52%, #eefaf4 100%);
+      border-bottom: 1px solid var(--line);
+    }
     .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
     .eyebrow {
       display: inline-block; padding: 6px 12px; border-radius: 999px;
-      background: #e6f2fa; color: var(--accent); font-size: 12px; font-weight: 700;
+      background: #dff0fc; color: #0b5394; font-size: 12px; font-weight: 700;
       letter-spacing: .04em; text-transform: uppercase;
     }
     h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; margin: 16px 0; }
     .lead { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
     .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi { border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: #fff; }
+    .kpi--blue { background: var(--vk-bg); border-color: var(--vk-bd); }
+    .kpi--amber { background: var(--esn-bg); border-color: var(--esn-bd); }
+    .kpi--green { background: var(--ov-bg); border-color: var(--ov-bd); }
     .kpi strong { display: block; font-size: 15px; }
     .kpi span { font-size: 13px; color: var(--muted); }
 
-    .hero-card { background: var(--dark); color: #fff; border-radius: 16px; padding: 24px; }
+    .hero-card {
+      background: linear-gradient(160deg, #0e1d30 0%, #173556 100%);
+      color: #fff; border-radius: 16px; padding: 24px;
+      box-shadow: 0 12px 28px rgba(15,39,68,.14);
+    }
     .hero-card h3 { margin: 0 0 12px; font-size: 18px; }
-    .hero-card ul { margin: 0; padding-left: 18px; color: #d6e2ef; font-size: 14px; }
+    .hero-card ul { margin: 0; padding-left: 18px; color: #dce9f7; font-size: 14px; }
     .hero-card li { margin-bottom: 8px; }
 
     section { padding: 44px 0; }
+    .band-soft { background: #eef4fa; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sec-head { margin-bottom: 24px; }
     .sec-head h2 { margin: 0 0 8px; font-size: 28px; }
     .sec-head p { margin: 0; color: var(--muted); }
@@ -87,17 +104,27 @@
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 14px; padding: 20px;
     }
+    .card--vk { background: var(--vk-bg); border-color: var(--vk-bd); }
+    .card--esn { background: var(--esn-bg); border-color: var(--esn-bd); }
+    .card--ov { background: var(--ov-bg); border-color: var(--ov-bd); }
+    .card--mk { background: var(--mk-bg); border-color: var(--mk-bd); }
+
     .tag {
       display: inline-block; font-size: 12px; font-weight: 700;
       color: var(--accent); background: #eaf4fb; padding: 4px 10px; border-radius: 6px;
       margin-bottom: 10px;
     }
+    .tag--vk { background: #d6ebff; color: var(--vk-fg); }
+    .tag--esn { background: #ffeaad; color: var(--esn-fg); }
+    .tag--ov { background: #d1f4e0; color: var(--ov-fg); }
+    .tag--mk { background: #e6d9ff; color: var(--mk-fg); }
+
     .card h3 { margin: 0 0 8px; font-size: 18px; }
     .card p, .card li { font-size: 14px; color: var(--muted); }
     .card ul { margin: 8px 0 0; padding-left: 18px; }
 
     .calc-box {
-      background: var(--surface); border: 1px solid var(--line);
+      background: var(--surface); border: 1px solid #c6daee;
       border-radius: 16px; padding: 24px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
     }
@@ -107,7 +134,8 @@
       border: 1px solid var(--line); font-size: 14px; margin-bottom: 14px; background: #fff;
     }
     .result-panel {
-      background: #f2f7fc; border: 1px solid #cfe0f0; border-radius: 14px; padding: 20px;
+      background: linear-gradient(145deg, #e7f3fc 0%, #f5faff 100%);
+      border: 1px solid #9ec8ed; border-radius: 14px; padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .price-big { font-size: 32px; font-weight: 800; color: var(--ink); margin: 6px 0; }
@@ -139,11 +167,11 @@
         </svg>
         <span>
           <strong>ASKOKZ</strong>
-          <small>ТОО «ASKOKZ» · ИКС и цех</small>
+          <small>ТОО «ASKOKZ» · ПТО и цех</small>
         </span>
       </a>
       <nav>
-        <a href="#scope">Узлы ИКС</a>
+        <a href="#scope">Узлы ПТО</a>
         <a href="#calculator">Калькулятор</a>
         <a href="#tariffs">Тарифы ПТО</a>
         <a href="#cases">Кейсы</a>
@@ -157,19 +185,19 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">ТОО «ASKOKZ» · Производство · Инжиниринг · ИКС</span>
-          <h1>Узлы ВК, ЭСН, ОВ и металлоконструкции с готовым пакетом ИКС</h1>
+          <span class="eyebrow">ТОО «ASKOKZ» · Производство · Инжиниринг · ПТО</span>
+          <h1>Узлы ВК, ЭСН, ОВ и металлоконструкции с готовым пакетом ПТО</h1>
           <p class="lead">
             Изготавливаем закладные, опоры, рамы и фасонные детали в цеху и сразу собираем исполнительную документацию (АОСР, схемы, паспорта, журналы, ВИК) — чтобы генподрядчик закрывал АВР без задержек.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#calculator">Рассчитать узел и ИКС</a>
+            <a class="btn btn-primary" href="#calculator">Рассчитать узел и ПТО</a>
             <a class="btn btn-ghost" href="#contacts">Получить КП по ВОР</a>
           </div>
           <div class="kpis">
-            <div class="kpi"><strong>Собственный цех</strong><span>Сварка, резка, гибка, АК</span></div>
-            <div class="kpi"><strong>Пакет ИКС</strong><span>АОСР, схемы, журналы, ВИК</span></div>
-            <div class="kpi"><strong>Работа по РК</strong><span>Партии и ответхранение</span></div>
+            <div class="kpi kpi--blue"><strong>Собственный цех</strong><span>Сварка, резка, гибка, АК</span></div>
+            <div class="kpi kpi--amber"><strong>Пакет ПТО</strong><span>АОСР, схемы, журналы, ВИК</span></div>
+            <div class="kpi kpi--green"><strong>Работа по РК</strong><span>Партии и ответхранение</span></div>
           </div>
         </div>
         <aside class="hero-card">
@@ -187,12 +215,12 @@
     <section id="scope">
       <div class="container">
         <div class="sec-head">
-          <h2>Что изготавливаем под ИКС</h2>
+          <h2>Что изготавливаем под ПТО</h2>
           <p>Детали и узлы, которые чаще всего требуют актов скрытых работ и проверки технадзора.</p>
         </div>
         <div class="grid-4">
-          <article class="card">
-            <span class="tag">ВК</span>
+          <article class="card card--vk">
+            <span class="tag tag--vk">ВК</span>
             <h3>Водоснабжение и канализация</h3>
             <ul>
               <li>Гильзы и проходные патрубки</li>
@@ -200,10 +228,10 @@
               <li>Закладные, скобы и лестницы колодцев</li>
               <li>Рамы насосных групп</li>
             </ul>
-            <p><strong>ИКС:</strong> паспорта, АОСР на проходы и АК, схемы отметок.</p>
+            <p><strong>ПТО:</strong> паспорта, АОСР на проходы и АК, схемы отметок.</p>
           </article>
-          <article class="card">
-            <span class="tag">ЭСН</span>
+          <article class="card card--esn">
+            <span class="tag tag--esn">ЭСН</span>
             <h3>Наружные сети и электроснабжение</h3>
             <ul>
               <li>Закладные под опоры и анкерные корзины</li>
@@ -211,10 +239,10 @@
               <li>Элементы контура заземления</li>
               <li>Защитные кожухи кабелей</li>
             </ul>
-            <p><strong>ИКС:</strong> сертификаты, АОСР, схемы трасс, протоколы (при привлечении).</p>
+            <p><strong>ПТО:</strong> сертификаты, АОСР, схемы трасс, протоколы (при привлечении).</p>
           </article>
-          <article class="card">
-            <span class="tag">ОВ</span>
+          <article class="card card--ov">
+            <span class="tag tag--ov">ОВ</span>
             <h3>Отопление и вентиляция</h3>
             <ul>
               <li>Консоли, подвесы, траверсы</li>
@@ -222,10 +250,10 @@
               <li>Неподвижные опоры и компенсаторы</li>
               <li>Фасонина, короба, зонты</li>
             </ul>
-            <p><strong>ИКС:</strong> АОСР на скрытые проходы и изоляцию, журналы ВИК.</p>
+            <p><strong>ПТО:</strong> АОСР на скрытые проходы и изоляцию, журналы ВИК.</p>
           </article>
-          <article class="card">
-            <span class="tag">МК</span>
+          <article class="card card--mk">
+            <span class="tag tag--mk">МК</span>
             <h3>Металлоконструкции</h3>
             <ul>
               <li>Перильные ограждения и секции</li>
@@ -233,16 +261,16 @@
               <li>Нестандартные узлы по КМД</li>
               <li>Складирование партиями</li>
             </ul>
-            <p><strong>ИКС:</strong> сертификаты Ст3, журнал сварки, карты ВИК, схемы.</p>
+            <p><strong>ПТО:</strong> сертификаты Ст3, журнал сварки, карты ВИК, схемы.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="calculator">
+    <section id="calculator" class="band-soft">
       <div class="container">
         <div class="sec-head">
-          <h2>Калькулятор узлов и пакета ИКС (ориентир)</h2>
+          <h2>Калькулятор узлов и пакета ПТО (ориентир)</h2>
           <p>Предварительная оценка для планирования бюджета; точный расчёт — по ВОР и чертежам.</p>
         </div>
         <div class="calc-box">
@@ -258,16 +286,16 @@
             <label for="weight">Ориентировочный объём / вес, кг</label>
             <input id="weight" type="number" min="50" step="50" value="1200" />
 
-            <label for="iksLevel">Комплект ИКС</label>
-            <select id="iksLevel">
-              <option value="base" data-iks="80000">Базовый (паспорта + схемы)</option>
-              <option value="full" data-iks="180000" selected>Полный под технадзор (АОСР, журналы, ВИК)</option>
+            <label for="ptoLevel">Комплект ПТО</label>
+            <select id="ptoLevel">
+              <option value="base" data-pto="80000">Базовый (паспорта + схемы)</option>
+              <option value="full" data-pto="180000" selected>Полный под технадзор (АОСР, журналы, ВИК)</option>
             </select>
           </div>
           <div class="result-panel">
             <div>
-              <span class="tag">Расчёт ТОО «ASKOKZ»</span>
-              <div class="price-big" id="calcTotal">1 440 000 ₸</div>
+              <span class="tag tag--vk">Расчёт ТОО «ASKOKZ»</span>
+              <div class="price-big" id="calcTotal">1 320 000 ₸</div>
               <p id="calcBreakdown" style="margin:0;color:var(--muted);font-size:14px;"></p>
             </div>
             <div style="margin-top:18px;">
@@ -281,47 +309,47 @@
     <section id="tariffs">
       <div class="container">
         <div class="sec-head">
-          <h2>Тарифы ПТО и сопровождения ИКС</h2>
+          <h2>Тарифы ПТО и сопровождения документации</h2>
           <p>Можно подключить отдельно под документацию или в связке с цеховым изготовлением.</p>
         </div>
         <div class="grid-3">
-          <div class="card">
-            <span class="tag">ПТО-1</span>
+          <div class="card card--vk">
+            <span class="tag tag--vk">ПТО-1</span>
             <h3>Разовое закрытие этапа</h3>
             <p><strong>от 180 000 ₸</strong></p>
             <p>Сборка АОСР, схем, реестров и актов под сдачу конкретного этапа.</p>
           </div>
-          <div class="card">
-            <span class="tag">ПТО-2</span>
+          <div class="card card--ov">
+            <span class="tag tag--ov">ПТО-2</span>
             <h3>Ведение объекта (месяц)</h3>
             <p><strong>от 280 000 ₸ / мес.</strong></p>
             <p>Текущее ведение журналов, накопительных ведомостей и подготовка к АВР.</p>
           </div>
-          <div class="card">
-            <span class="tag">ПТО-3</span>
+          <div class="card card--esn">
+            <span class="tag tag--esn">ПТО-3</span>
             <h3>Аудит и снятие «хвостов»</h3>
             <p><strong>по договору</strong></p>
-            <p>Восстановление запущенной ИКС и отработка замечаний технадзора.</p>
+            <p>Восстановление запущенного пакета ПТО и отработка замечаний технадзора.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="cases">
+    <section id="cases" class="band-soft">
       <div class="container">
         <div class="sec-head">
-          <h2>Примеры работ и статусов ИКС</h2>
+          <h2>Примеры работ и статусов ПТО</h2>
           <p>Актуальные статусы по узлам и документации (лист статуса прикладываем к КП).</p>
         </div>
         <div class="grid-2">
-          <article class="card">
-            <span class="tag">Статус и ИКС</span>
+          <article class="card card--mk">
+            <span class="tag tag--mk">Статус и ПТО</span>
             <h3>Перильные ограждения (327 п.м. / 109 секций)</h3>
             <p>Поэтапное изготовление, складирование партиями на базе ТОО «ASKOKZ», закрытие АВР и перенос СМР/покраски на сезон.</p>
           </article>
-          <article class="card">
-            <span class="tag">Типовой кейс</span>
-            <h3>Узлы ВК / ЭСН / ОВ с пакетом ИКС</h3>
+          <article class="card card--vk">
+            <span class="tag tag--vk">Типовой кейс</span>
+            <h3>Узлы ВК / ЭСН / ОВ с пакетом ПТО</h3>
             <p>Поставка закладных, гильз и опорных рам вместе с сертификатами, схемами отметок и актами скрытых работ до бетонирования.</p>
           </article>
         </div>
@@ -334,38 +362,38 @@
       <div class="grid-2">
         <div>
           <strong>ТОО «ASKOKZ»</strong>
-          <p style="margin:8px 0 0;">Производство узлов ВК, ЭСН, ОВ, МК и сопровождение исполнительной документации (ИКС).</p>
+          <p style="margin:8px 0 0;">Производство узлов ВК, ЭСН, ОВ, МК и сопровождение исполнительной документации (ПТО).</p>
           <p style="margin:8px 0 0;font-size:13px;">© 2026 ТОО «ASKOKZ». Все права защищены.</p>
         </div>
         <form class="card" style="color:var(--ink);" onsubmit="event.preventDefault(); alert('Заявка сформирована. Отправьте ВОР в WhatsApp или на почту.');">
-          <h3 style="margin-top:0;">Отправить ВОР или запрос на ИКС</h3>
+          <h3 style="margin-top:0;">Отправить ВОР или запрос на ПТО</h3>
           <input type="text" placeholder="Имя и компания (генподрядчик / ПТО)" required />
           <input type="text" placeholder="Телефон или WhatsApp" required />
-          <button class="btn btn-primary" type="submit" style="width:100%;">Запросить КП и состав ИКС</button>
+          <button class="btn btn-primary" type="submit" style="width:100%;">Запросить КП и состав ПТО</button>
         </form>
       </div>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/77XXXXXXXXX" target="_blank" rel="noopener">WhatsApp · ИКС</a>
+  <a class="wa-float" href="https://wa.me/77XXXXXXXXX" target="_blank" rel="noopener">WhatsApp · ПТО</a>
 
   <script>
     const secEl = document.getElementById('section');
     const weightEl = document.getElementById('weight');
-    const iksEl = document.getElementById('iksLevel');
+    const ptoEl = document.getElementById('ptoLevel');
     const totalEl = document.getElementById('calcTotal');
     const breakdownEl = document.getElementById('calcBreakdown');
 
     function calc() {
       const rate = Number(secEl.selectedOptions[0].dataset.rate);
       const kg = Math.max(0, Number(weightEl.value) || 0);
-      const iks = Number(iksEl.selectedOptions[0].dataset.iks);
+      const pto = Number(ptoEl.selectedOptions[0].dataset.pto);
       const metal = rate * kg;
-      const total = metal + iks;
+      const total = metal + pto;
       totalEl.textContent = total.toLocaleString('ru-RU') + ' ₸';
-      breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ИКС: ${iks.toLocaleString('ru-RU')} ₸`;
+      breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ПТО: ${pto.toLocaleString('ru-RU')} ₸`;
     }
-    [secEl, weightEl, iksEl].forEach(el => el.addEventListener('input', calc));
+    [secEl, weightEl, ptoEl].forEach(el => el.addEventListener('input', calc));
     calc();
   </script>
 </body>
