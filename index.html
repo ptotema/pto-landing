@@ -30,7 +30,6 @@
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(255,255,255,.94);
@@ -56,7 +55,6 @@
     .btn-primary:hover { background: #155884; }
     .btn-ghost { background: #eef3f9; color: var(--ink); }
 
-    /* Hero */
     .hero { padding: 56px 0 40px; }
     .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
     .eyebrow {
@@ -72,14 +70,11 @@
     .kpi strong { display: block; font-size: 15px; }
     .kpi span { font-size: 13px; color: var(--muted); }
 
-    .hero-card {
-      background: var(--dark); color: #fff; border-radius: 16px; padding: 24px;
-    }
+    .hero-card { background: var(--dark); color: #fff; border-radius: 16px; padding: 24px; }
     .hero-card h3 { margin: 0 0 12px; font-size: 18px; }
     .hero-card ul { margin: 0; padding-left: 18px; color: #d6e2ef; font-size: 14px; }
     .hero-card li { margin-bottom: 8px; }
 
-    /* Sections */
     section { padding: 44px 0; }
     .sec-head { margin-bottom: 24px; }
     .sec-head h2 { margin: 0 0 8px; font-size: 28px; }
@@ -101,7 +96,6 @@
     .card p, .card li { font-size: 14px; color: var(--muted); }
     .card ul { margin: 8px 0 0; padding-left: 18px; }
 
-    /* Calculator */
     .calc-box {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 16px; padding: 24px;
@@ -118,20 +112,9 @@
     }
     .price-big { font-size: 32px; font-weight: 800; color: var(--ink); margin: 6px 0; }
 
-    /* Cases */
-    .case-img {
-      width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
-      border-radius: 10px; border: 1px solid var(--line); background: #eef3f9;
-      margin-bottom: 12px;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--dark); color: #cdd9e6; padding: 36px 0 96px; margin-top: 32px;
-    }
+    footer { background: var(--dark); color: #cdd9e6; padding: 36px 0 96px; margin-top: 32px; }
     footer strong { color: #fff; }
 
-    /* Floating WhatsApp (safe corner) */
     .wa-float {
       position: fixed; right: 20px; bottom: 20px; z-index: 50;
       background: #16a34a; color: #fff; text-decoration: none;
@@ -328,62 +311,9 @@
       <div class="container">
         <div class="sec-head">
           <h2>Примеры работ и статусов ИКС</h2>
-          <p>Подставьте в карточку ваш готовый лист с логотипом ТОО «ASKOKZ» (<code>08209a3c.jpeg</code>).</p>
+          <p>Актуальные статусы по узлам и документации (лист статуса прикладываем к КП).</p>
         </div>
         <div class="grid-2">
           <article class="card">
-            <img class="case-img" src="08209a3c.jpeg" alt="Технический статус и поэтапное изготовление перильных ограждений ТОО ASKOKZ" />
-            <h3>Перильные ограждения (327 п.м. / 109 секций)</h3>
-            <p>Поэтапное изготовление, складирование партиями на базе ТОО «ASKOKZ», закрытие АВР и перенос СМР/покраски на сезон.</p>
-          </article>
-          <article class="card">
-            <span class="tag">Типовой кейс</span>
-            <h3>Узлы ВК / ЭСН / ОВ с пакетом ИКС</h3>
-            <p>Поставка закладных, гильз и опорных рам вместе с сертификатами, схемами отметок и актами скрытых работ до бетонирования.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contacts">
-    <div class="container">
-      <div class="grid-2">
-        <div>
-          <strong>ТОО «ASKOKZ»</strong>
-          <p style="margin:8px 0 0;">Производство узлов ВК, ЭСН, ОВ, МК и сопровождение исполнительной документации (ИКС).</p>
-          <p style="margin:8px 0 0;font-size:13px;">© 2026 ТОО «ASKOKZ». Все права защищены.</p>
-        </div>
-        <form class="card" style="color:var(--ink);" onsubmit="event.preventDefault(); alert('Заявка сформирована. Отправьте ВОР в WhatsApp или на почту.');">
-          <h3 style="margin-top:0;">Отправить ВОР или запрос на ИКС</h3>
-          <input type="text" placeholder="Имя и компания (генподрядчик / ПТО)" required />
-          <input type="text" placeholder="Телефон или WhatsApp" required />
-          <button class="btn btn-primary" type="submit" style="width:100%;">Запросить КП и состав ИКС</button>
-        </form>
-      </div>
-    </div>
-  </footer>
-
-  <a class="wa-float" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp · ИКС</a>
-
-  <script>
-    const secEl = document.getElementById('section');
-    const weightEl = document.getElementById('weight');
-    const iksEl = document.getElementById('iksLevel');
-    const totalEl = document.getElementById('calcTotal');
-    const breakdownEl = document.getElementById('calcBreakdown');
-
-    function calc() {
-      const rate = Number(secEl.selectedOptions[0].dataset.rate);
-      const kg = Math.max(0, Number(weightEl.value) || 0);
-      const iks = Number(iksEl.selectedOptions[0].dataset.iks);
-      const metal = rate * kg;
-      const total = metal + iks;
-      totalEl.textContent = total.toLocaleString('ru-RU') + ' ₸';
-      breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ИКС: ${iks.toLocaleString('ru-RU')} ₸`;
-    }
-    [secEl, weightEl, iksEl].forEach(el => el.addEventListener('input', calc));
-    calc();
-  </script>
-</body>
-</html>
+            <span class="tag">Статус и ИКС</span>
+            <h3>Перильные ограждения (327 п.м. /
