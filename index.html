@@ -408,7 +408,17 @@
       breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ПТО: ${pto.toLocaleString('ru-RU')} ₸`;
     }
     [secEl, weightEl, ptoEl].forEach(el => el.addEventListener('input', calc));
-    calc();
+    calc();const fixBtn = document.querySelector('#calculator .result-panel a.btn');
+if (fixBtn) {
+  fixBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const sectionText = secEl.selectedOptions[0].textContent.trim();
+    const ptoText = ptoEl.selectedOptions[0].textContent.trim();
+    const msg = `Здравствуйте! Расчёт с сайта ASKOKZ: ${sectionText}, вес ${weightEl.value} кг, ${ptoText}, итого ${totalEl.textContent}. Прошу КП и состав ПТО.`;
+    const waUrl = `https://wa.me/77021124355?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener');
+  });
+}
   </script>
 </body>
 </html>
