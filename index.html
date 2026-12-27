@@ -71,7 +71,19 @@
       background: #dff0fc; color: #0b5394; font-size: 12px; font-weight: 700;
       letter-spacing: .04em; text-transform: uppercase;
     }
-    h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; margin: 16px 0; }
+    h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; margin: 16px 0; }.hero-title-banner {
+  display: inline-block;
+  background: linear-gradient(135deg, #0e1d30 0%, #1d6fa5 100%);
+  color: #ffffff;
+  padding: 18px 24px;
+  border-radius: 16px;
+  margin: 14px 0 18px;
+  box-shadow: 0 10px 24px rgba(15, 39, 68, 0.16);
+}
+.hero-title-banner h1 {
+  margin: 0;
+  color: #ffffff;
+}
     .lead { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
     .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -186,8 +198,10 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">ТОО «ASKOKZ» · Производство · Инжиниринг · ПТО</span>
-          <h1>Узлы ВК, ЭСН, ОВ и металлоконструкции с готовым пакетом ПТО</h1>
-          <p class="lead">
+      <div class="hero-title-banner">
+        <h1>Узлы ВК, ЭСН, ОВ и металлоконструкции с готовым пакетом ПТО</h1>
+      </div>
+      <p class="lead">
             Изготавливаем закладные, опоры, рамы и фасонные детали в цеху и сразу собираем исполнительную документацию (АОСР, схемы, паспорта, журналы, ВИК) — чтобы генподрядчик закрывал АВР без задержек.
           </p>
           <div class="actions">
