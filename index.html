@@ -427,6 +427,42 @@ if (fixBtn) {
     window.open(waUrl, '_blank', 'noopener');
   });
 }
-  </script>
+  const ptoModal = document.getElementById('ptoModal');
+const ptoModalTitle = document.getElementById('ptoModalTitle');
+const ptoModalDesc = document.getElementById('ptoModalDesc');
+const ptoToCalc = document.getElementById('ptoToCalc');
+const ptoWaLink = document.getElementById('ptoWaLink');
+let activeSectionKey = 'vk';
+
+document.querySelectorAll('#scope .card').forEach((card) => {
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  const openModal = () => {
+    const tag = card.querySelector('.tag')?.textContent.trim() || 'Раздел';
+    const title = card.querySelector('h3')?.textContent.trim() || '';
+    const ptoText = card.querySelector('p')?.textContent.trim() || '';
+    const key = card.classList.contains('card--esn') ? 'esn'
+      : card.classList.contains('card--ov') ? 'ov'
+      : card.classList.contains('card--mk') ? 'mk' : 'vk';
+    activeSectionKey = key;
+    ptoModalTitle.textContent = `${tag} — ${title}`;
+    ptoModalDesc.textContent = ptoText;
+    const msg = `Здравствуйте! Интересует раздел ${tag} (${title}) и пакет ПТО. Прошу КП.`;
+    ptoWaLink.href = `https://wa.me/77021124355?text=${encodeURIComponent(msg)}`;
+    ptoModal.classList.add('is-open');
+  };
+  card.addEventListener('click', openModal);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+  });
+});
+
+document.getElementById('ptoModalClose')?.addEventListener('click', () => ptoModal.classList.remove('is-open'));
+ptoModal?.addEventListener('click', (e) => { if (e.target === ptoModal) ptoModal.classList.remove('is-open'); });
+ptoToCalc?.addEventListener('click', () => {
+  if (secEl) { secEl.value = activeSectionKey; secEl.dispatchEvent(new Event('input')); }
+  ptoModal.classList.remove('is-open');
+  document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' });
+});</script>
 </body>
 </html>
