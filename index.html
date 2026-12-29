@@ -430,43 +430,16 @@
       btn.addEventListener('click', () => {
         scopeInput.value = `Тариф: ${btn.dataset.tariff}`;
         document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('lot').focus();
-      });
-    });
-
-    document.getElementById('copyCalcToForm').addEventListener('click', () => {
-      const opt = serviceEl.selectedOptions[0];
-      scopeInput.value = `Расчёт: ${opt.textContent.trim()}, ${qtyEl.value} ${opt.dataset.unit}, ориентир ${totalEl.textContent}`;
-      document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    async function sendToRegistry(payload, signal) {
-      try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          signal
-        });
-        const text = await res.text();
-        let data = {};
-        try { data = JSON.parse(text); } catch (_) {}
-        if (!res.ok || data.ok === false) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-        return { mode: 'cors', id: data.id || '' };
-      } catch (err) {
-        if (err.name === 'AbortError') throw err;
-        await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        return { mode: 'opaque', id: '' };
-      }
-    }
-
+        async function sendToRegistry(payload, signal) {
+  await fetch(WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    signal
+  });
+  return { mode: 'no-cors', id: payload.id || '' };
+}
     const form = document.getElementById('intakeForm');
     const statusEl = document.getElementById('intakeStatus');
     const submitBtn = document.getElementById('submitBtn');
