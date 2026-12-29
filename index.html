@@ -163,6 +163,7 @@
     textarea { min-height: 88px; resize: vertical; }
     .status { margin-top: 10px; font-size: 14px; min-height: 20px; }
     .status.ok { color: var(--ok); }
+    .status.warn { color: var(--warn); }
     .status.err { color: #f87171; }
     .calc-total { font-size: 32px; font-weight: 800; color: var(--accent); margin: 6px 0; }
     .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
@@ -259,7 +260,7 @@
           <label for="deadline">Дедлайн</label>
           <input id="deadline" name="deadline" type="text" placeholder="Например: 15.01.2027" />
 
-          <button class="btn btn-primary" type="submit" style="width:100%;">Отправить в реестр ASKOKZ</button>
+          <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%;">Отправить в реестр ASKOKZ</button>
           <div class="status" id="intakeStatus" role="status"></div>
         </form>
       </div>
@@ -314,7 +315,7 @@
               <option value="pto_audit" data-rate="120000" data-unit="пакет">Аудит и снятие «хвостов» технадзора</option>
             </select>
 
-            <label for="qty" id="qtyLabel">Количество (этап / лот / мес.)</label>
+            <label for="qty" id="qtyLabel">Количество (этап)</label>
             <input id="qty" type="number" min="1" step="1" value="1" />
 
             <label for="urgency">Срочность</label>
@@ -416,7 +417,6 @@
     [serviceEl, qtyEl, urgencyEl].forEach(el => el.addEventListener('input', calc));
     calc();
 
-    // Кликабельные карточки направлений
     document.querySelectorAll('[data-service]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-service]').forEach(b => b.classList.remove('active'));
@@ -427,7 +427,6 @@
       });
     });
 
-    // Кликабельные карточки тарифов
     document.querySelectorAll('[data-tariff]').forEach(btn => {
       btn.addEventListener('click', () => {
         scopeInput.value = `Тариф: ${btn.dataset.tariff}`;
@@ -442,12 +441,40 @@
       document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Отправка в Apps Script
+    async function sendToRegistry(payload, signal) {
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal
+        });
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) {}
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        return { mode: 'cors', id: data.id || '' };
+      } catch (err) {
+        if (err.name === 'AbortError') throw err;
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return { mode: 'opaque', id: '' };
+      }
+    }
+
     const form = document.getElementById('intakeForm');
     const statusEl = document.getElementById('intakeStatus');
+    const submitBtn = document.getElementById('submitBtn');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      submitBtn.disabled = true;
       statusEl.className = 'status';
       statusEl.textContent = 'Отправляем в реестр...';
 
@@ -455,31 +482,23 @@
         platform: document.getElementById('platform').value,
         lot: document.getElementById('lot').value.trim(),
         scope: scopeInput.value.trim(),
-        deadline: document.getElementById('deadline').value.trim()
+        deadline: document.getElementById('deadline').value.trim(),
+        source: 'pto-landing'
       };
 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
 
       try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
+        const result = await sendToRegistry(payload, controller.signal);
         clearTimeout(timeout);
-
-        const text = await res.text();
-        let data = {};
-        try { data = JSON.parse(text); } catch (_) {}
-
-        if (res.ok && data.ok !== false) {
+        form.reset();
+        if (result.mode === 'cors') {
           statusEl.className = 'status ok';
-          statusEl.textContent = data.id ? `Принято в РЕЕСТР: ${data.id}` : 'Заявка отправлена в реестр.';
-          form.reset();
+          statusEl.textContent = result.id ? `Принято в РЕЕСТР: ${result.id}` : 'Заявка принята в реестр.';
         } else {
-          throw new Error(data.error || 'Ошибка ответа вебхука');
+          statusEl.className = 'status warn';
+          statusEl.textContent = 'Заявка отправлена (без подтверждения ID из-за CORS). Проверьте таблицу реестра.';
         }
       } catch (err) {
         clearTimeout(timeout);
@@ -487,10 +506,11 @@
         statusEl.textContent = err.name === 'AbortError'
           ? 'Превышено время ожидания ответа от реестра.'
           : 'Не удалось отправить: ' + err.message;
+      } finally {
+        submitBtn.disabled = false;
       }
     });
 
-    // Модалка оферты
     const modal = document.getElementById('offerModal');
     const openModal = (e) => { e?.preventDefault(); modal.classList.add('open'); };
     document.getElementById('openOffer').addEventListener('click', openModal);
