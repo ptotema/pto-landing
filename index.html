@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASKOKZ — ПТО для ИКС</title>
+  <title>ASKOKZ — ПТО-аутсорсинг и тендерное сопровождение</title>
   <style>
     :root {
       --bg: #0b1320;
@@ -28,83 +28,189 @@
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     header {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       backdrop-filter: blur(10px);
       background: rgba(11, 19, 32, 0.85);
       border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-    .brand { text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
     .brand strong { font-size: 20px; letter-spacing: 0.06em; }
     .brand span { font-size: 12px; color: var(--muted); }
     nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
     nav a:hover { color: var(--ink); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 18px; border-radius: 10px; border: 0; cursor: pointer;
-      font-weight: 600; font-size: 14px; text-decoration: none; transition: .15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: 0.15s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061322; }
-    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061322;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
     section { padding: 56px 0; }
-    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
-    h1 { margin: 0 0 14px; font-size: clamp(30px, 4.5vw, 48px); line-height: 1.12; }
+    .hero {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.5vw, 48px);
+      line-height: 1.12;
+    }
     h2 { margin: 0 0 20px; font-size: clamp(22px, 3vw, 32px); }
     .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .kpi strong { display: block; font-size: 20px; color: var(--accent); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi strong { display: block; font-size: 18px; color: var(--accent); }
     .kpi small { color: var(--muted); font-size: 12px; }
     .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card-clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .card-clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-clickable.active {
+      border-color: var(--accent);
+      background: var(--surface-2);
     }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .pill {
-      display: inline-block; font-size: 12px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
-      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
     }
     label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%; padding: 11px 13px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--surface-2);
-      color: var(--ink); font-size: 14px; margin-bottom: 14px; font-family: inherit;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 14px;
+      font-family: inherit;
     }
     textarea { min-height: 88px; resize: vertical; }
     .status { margin-top: 10px; font-size: 14px; min-height: 20px; }
     .status.ok { color: var(--ok); }
     .status.err { color: #f87171; }
     .calc-total { font-size: 32px; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
     footer {
-      border-top: 1px solid var(--line); padding: 32px 0 48px;
-      color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
     }
     .modal {
-      position: fixed; inset: 0; z-index: 80; display: none;
-      align-items: center; justify-content: center;
-      background: rgba(2, 6, 14, 0.72); padding: 16px;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 14, 0.72);
+      padding: 16px;
     }
     .modal.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 540px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
     }
+    .modal-box h4 { margin: 14px 0 6px; font-size: 15px; color: var(--ink); }
+    .modal-box p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
     @media (max-width: 900px) {
       .hero, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       nav { display: none; }
+      section { padding: 40px 0; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top"><strong>ASKOKZ</strong><span>ИКС · Конструкции и ПТО</span></a>
+      <a class="brand" href="#top">
+        <strong>ASKOKZ</strong>
+        <span>ПТО-аутсорсинг и тендеры</span>
+      </a>
       <nav>
-        <a href="#scope">Направления</a>
+        <a href="#scope">Услуги</a>
         <a href="#intake">Приём лота</a>
         <a href="#calc">Калькулятор</a>
         <a href="#tariffs">Тарифы</a>
@@ -117,9 +223,9 @@
     <section class="hero container">
       <div>
         <span class="pill">ТОО «ASKOKZ» · Казахстан</span>
-        <h1>Конструкции и ПТО-аутсорсинг под ключ для ИКС</h1>
+        <h1>Тендерное сопровождение и ПТО-аутсорсинг под ключ</h1>
         <p class="lead">
-          Собираем исполнительную документацию (АОСР, журналы, ВИК) и фиксируем лоты напрямую в реестр.
+          Разбираем лоты и спецификации, готовим КП и закрываем исполнительную документацию (АОСР, журналы, ВИК) удалённо — без выезда на объект.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
           <a class="btn btn-primary" href="#intake">Загрузить лот в реестр</a>
@@ -128,7 +234,7 @@
         <div class="kpi-row">
           <div class="kpi"><strong>РЕЕСТР</strong><small>Авто-ID ASK-XXXX</small></div>
           <div class="kpi"><strong>ТАБЕЛЬ</strong><small>Учёт смен Р / С / Б / Н</small></div>
-          <div class="kpi"><strong>ВИК / ПТО</strong><small>Сдача технадзору</small></div>
+          <div class="kpi"><strong>УДАЛЁННО</strong><small>Работаем по всему РК</small></div>
         </div>
       </div>
 
@@ -145,15 +251,15 @@
           </select>
 
           <label for="lot">Лот / ссылка / шифр объекта</label>
-          <input id="lot" name="lot" type="text" placeholder="Например: ЖК Керуен, ВК/ОВ узлы" required />
+          <input id="lot" name="lot" type="text" placeholder="Например: Лот №123456 или ЖК Керуен" required />
 
-          <label for="scope">Задача (ПТО, КП, изготовление)</label>
-          <textarea id="scope" name="scope" placeholder="КП + изготовление гильз и опор + пакет ПТО" required></textarea>
+          <label for="scope">Задача (разбор лота, КП, пакет ПТО)</label>
+          <textarea id="scope" name="scope" placeholder="Например: разбор спецификации + КП + сборка АОСР по этапу" required></textarea>
 
           <label for="deadline">Дедлайн</label>
           <input id="deadline" name="deadline" type="text" placeholder="Например: 15.01.2027" />
 
-          <button class="btn btn-primary" type="submit" style="width:100%;">Отправить в ASKOKZ Webhook</button>
+          <button class="btn btn-primary" type="submit" style="width:100%;">Отправить в реестр ASKOKZ</button>
           <div class="status" id="intakeStatus" role="status"></div>
         </form>
       </div>
@@ -161,12 +267,35 @@
 
     <section id="scope">
       <div class="container">
-        <h2>Специализация по ИКС</h2>
+        <h2>Направления работы</h2>
         <div class="grid-4">
-          <article class="card"><span class="pill">ВК</span><h3>Водоснабжение и канализация</h3><p class="lead" style="font-size:14px;">Гильзы, опоры, закладные, АОСР на проходы, схемы отметок.</p></article>
-          <article class="card"><span class="pill">ЭСН</span><h3>Наружные сети и электроснабжение</h3><p class="lead" style="font-size:14px;">Закладные, контуры, кожухи, сертификаты, протоколы.</p></article>
-          <article class="card"><span class="pill">ОВ</span><h3>Отопление и вентиляция</h3><p class="lead" style="font-size:14px;">Консоли, рамы, фасонина, АОСР на изоляцию, журналы ВИК.</p></article>
-          <article class="card"><span class="pill">МК</span><h3>Металлоконструкции</h3><p class="lead" style="font-size:14px;">Сертификаты Ст3, журналы сварки, карты ВИК, ограждения.</p></article>
+          <button class="card card-clickable" type="button" data-service="tender_parse">
+            <span class="pill">Тендеры</span>
+            <h3>Разбор лота</h3>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Анализ ТЗ, спецификаций, квалификационных требований и рисков.</p>
+            <div class="hint">Нажмите, чтобы выбрать →</div>
+          </button>
+
+          <button class="card card-clickable" type="button" data-service="kp_vor">
+            <span class="pill">КП / ВОР</span>
+            <h3>Подготовка КП</h3>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Сводка позиций, запрос цен поставщиков и готовое коммерческое предложение.</p>
+            <div class="hint">Нажмите, чтобы выбрать →</div>
+          </button>
+
+          <button class="card card-clickable" type="button" data-service="pto_stage">
+            <span class="pill">ПТО</span>
+            <h3>Исполнительная</h3>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">АОСР, журналы работ, схемы, реестры и подготовка пакета к АВР.</p>
+            <div class="hint">Нажмите, чтобы выбрать →</div>
+          </button>
+
+          <button class="card card-clickable" type="button" data-service="pto_audit">
+            <span class="pill">ВИК / Сдача</span>
+            <h3>Снятие «хвостов»</h3>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Отработка замечаний технадзора, проверка сертификатов и карт ВИК.</p>
+            <div class="hint">Нажмите, чтобы выбрать →</div>
+          </button>
         </div>
       </div>
     </section>
@@ -176,25 +305,29 @@
         <h2>Предварительный расчёт</h2>
         <div class="grid-2">
           <div class="card">
-            <label for="section">Раздел</label>
-            <select id="section">
-              <option value="vk" data-rate="950">ВК — гильзы, опоры, закладные</option>
-              <option value="esn" data-rate="1050">ЭСН — закладные, контур, кожухи</option>
-              <option value="ov" data-rate="1000">ОВ — консоли, рамы, фасонина</option>
-              <option value="mk" data-rate="850">МК — ограждения, лестницы, узлы</option>
+            <label for="serviceType">Услуга</label>
+            <select id="serviceType">
+              <option value="tender_parse" data-rate="35000" data-unit="лот">Разбор лота и спецификации</option>
+              <option value="kp_vor" data-rate="65000" data-unit="лот">Разбор + подготовка КП и подбор поставщиков</option>
+              <option value="pto_stage" data-rate="180000" data-unit="этап" selected>Пакет ПТО — разовое закрытие этапа</option>
+              <option value="pto_month" data-rate="280000" data-unit="мес.">ПТО-сопровождение объекта (удалённо)</option>
+              <option value="pto_audit" data-rate="120000" data-unit="пакет">Аудит и снятие «хвостов» технадзора</option>
             </select>
-            <label for="weight">Вес, кг</label>
-            <input id="weight" type="number" min="50" step="50" value="1200" />
-            <label for="ptoLevel">Пакет ПТО</label>
-            <select id="ptoLevel">
-              <option value="base" data-pto="80000">Базовый (паспорта + схемы)</option>
-              <option value="full" data-pto="180000" selected>Полный под технадзор (АОСР, ВИК)</option>
+
+            <label for="qty" id="qtyLabel">Количество (этап / лот / мес.)</label>
+            <input id="qty" type="number" min="1" step="1" value="1" />
+
+            <label for="urgency">Срочность</label>
+            <select id="urgency">
+              <option value="1">Стандартный срок (×1.0)</option>
+              <option value="1.3">Срочно, до 48 часов (×1.3)</option>
             </select>
           </div>
+
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <span class="pill">Ориентир</span>
-              <div class="calc-total" id="calcTotal">1 320 000 ₸</div>
+              <span class="pill">Ориентир стоимости</span>
+              <div class="calc-total" id="calcTotal">180 000 ₸</div>
               <p id="calcBreakdown" class="lead" style="font-size:14px;"></p>
             </div>
             <button class="btn btn-ghost" type="button" id="copyCalcToForm">Подставить расчёт в форму лота</button>
@@ -205,11 +338,28 @@
 
     <section id="tariffs">
       <div class="container">
-        <h2>Форматы ПТО-сопровождения</h2>
+        <h2>Форматы работы</h2>
         <div class="grid-3">
-          <div class="card"><span class="pill">ПТО-1</span><h3>Разовое закрытие этапа</h3><p><strong>от 180 000 ₸</strong></p><p class="lead" style="font-size:14px;">Сборка АОСР, схем, реестров и актов под сдачу этапа.</p></div>
-          <div class="card"><span class="pill">ПТО-2</span><h3>Ведение объекта</h3><p><strong>от 280 000 ₸ / мес.</strong></p><p class="lead" style="font-size:14px;">Ежедневный контроль журналов и подготовка к АВР.</p></div>
-          <div class="card"><span class="pill">ПТО-3</span><h3>Снятие «хвостов»</h3><p><strong>по договору</strong></p><p class="lead" style="font-size:14px;">Восстановление исполнительной и отработка замечаний.</p></div>
+          <button class="card card-clickable" type="button" data-tariff="ТЕНДЕР-1: Разбор лота и подготовка КП (от 65 000 ₸)">
+            <span class="pill">ТЕНДЕР-1</span>
+            <h3>Разбор лота и КП</h3>
+            <p><strong>от 65 000 ₸</strong></p>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Разбор ТЗ и спецификации, проверка рисков, расчёт КП.</p>
+          </button>
+
+          <button class="card card-clickable" type="button" data-tariff="ПТО-1: Разовое закрытие этапа (от 180 000 ₸)">
+            <span class="pill">ПТО-1</span>
+            <h3>Разовое закрытие этапа</h3>
+            <p><strong>от 180 000 ₸</strong></p>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Сборка АОСР, схем, реестров и актов под сдачу этапа.</p>
+          </button>
+
+          <button class="card card-clickable" type="button" data-tariff="ПТО-2: Ведение объекта (от 280 000 ₸ / мес.)">
+            <span class="pill">ПТО-2</span>
+            <h3>Ведение объекта</h3>
+            <p><strong>от 280 000 ₸ / мес.</strong></p>
+            <p class="lead" style="font-size:14px;margin-bottom:0;">Удалённый контроль журналов, реестров и подготовка к АВР.</p>
+          </button>
         </div>
       </div>
     </section>
@@ -217,83 +367,130 @@
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div>© 2026 ТОО «ASKOKZ». Специализация: конструкции и ПТО для ИКС.</div>
+      <div>© 2026 ТОО «ASKOKZ». Тендерное сопровождение и ПТО-аутсорсинг.</div>
       <div><a href="#top" id="openOfferFooter" style="color:var(--accent);">Публичная оферта</a></div>
     </div>
   </footer>
 
-  <div class="modal" id="offerModal" role="dialog" aria-modal="true">
+  <div class="modal" id="offerModal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;">Публичная оферта ТОО «ASKOKZ»</h3>
+        <h3 id="offerTitle" style="margin:0;">Публичная оферта ТОО «ASKOKZ»</h3>
         <button class="btn btn-ghost" type="button" id="closeOffer">×</button>
       </div>
-      <p class="lead" style="font-size:14px;">
-        Настоящее предложение является публичной офертой ТОО «ASKOKZ» (РК). Акцептом считается оплата счёта/аванса либо подписание спецификации по ВОР.
-      </p>
+      <h4>1. Предмет</h4>
+      <p>ТОО «ASKOKZ» (Республика Казахстан) оказывает услуги по разбору тендерной документации, подготовке коммерческих предложений (КП) и удалённому ПТО-сопровождению (формирование АОСР, реестров, журналов и исполнительных схем).</p>
+      <h4>2. Порядок акцепта</h4>
+      <p>Акцептом настоящей оферты считается оплата выставленного счёта/аванса либо письменное подтверждение заявки (лота) с согласованным объёмом и сроком.</p>
+      <h4>3. Порядок работы и сдачи</h4>
+      <p>Услуги оказываются дистанционно без выезда на объект. Результат передаётся в электронном виде (DOCX, XLSX, PDF) в согласованные сроки. Правки по исходным замечаниям в рамках согласованного объёма вносятся без доплаты.</p>
+      <h4>4. Ответственность и конфиденциальность</h4>
+      <p>Переданные заказчиком спецификации, сметы и ссылки на лоты не передаются третьим лицам вне команды исполнителей.</p>
     </div>
   </div>
 
   <script>
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwvyCXy5PllEAlLNODKVEGGvrKKvY5rh3L8lGkhtO0D-UH9gRIPqD6VcdWvR9g_eHcvcA/exec';
 
-    const secEl = document.getElementById('section');
-    const weightEl = document.getElementById('weight');
-    const ptoEl = document.getElementById('ptoLevel');
+    const serviceEl = document.getElementById('serviceType');
+    const qtyEl = document.getElementById('qty');
+    const qtyLabel = document.getElementById('qtyLabel');
+    const urgencyEl = document.getElementById('urgency');
     const totalEl = document.getElementById('calcTotal');
     const breakdownEl = document.getElementById('calcBreakdown');
+    const scopeInput = document.getElementById('scope');
 
     function calc() {
-      const rate = Number(secEl.selectedOptions[0].dataset.rate);
-      const kg = Math.max(0, Number(weightEl.value) || 0);
-      const pto = Number(ptoEl.selectedOptions[0].dataset.pto);
-      const metal = rate * kg;
-      totalEl.textContent = (metal + pto).toLocaleString('ru-RU') + ' ₸';
-      breakdownEl.textContent = `Изделия: ~${metal.toLocaleString('ru-RU')} ₸ + Пакет ПТО: ${pto.toLocaleString('ru-RU')} ₸`;
+      const opt = serviceEl.selectedOptions[0];
+      const rate = Number(opt.dataset.rate);
+      const unit = opt.dataset.unit || 'шт.';
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const mult = Number(urgencyEl.value) || 1;
+      const sum = Math.round(rate * qty * mult);
+
+      qtyLabel.textContent = `Количество (${unit})`;
+      totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₸';
+      breakdownEl.textContent = `${opt.textContent.trim()}: ${rate.toLocaleString('ru-RU')} ₸ × ${qty} ${unit}` + (mult > 1 ? ` × ${mult} (срочно)` : '');
     }
-    [secEl, weightEl, ptoEl].forEach(el => el.addEventListener('input', calc));
+
+    [serviceEl, qtyEl, urgencyEl].forEach(el => el.addEventListener('input', calc));
     calc();
 
+    // Кликабельные карточки направлений
+    document.querySelectorAll('[data-service]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-service]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        serviceEl.value = btn.dataset.service;
+        calc();
+        document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Кликабельные карточки тарифов
+    document.querySelectorAll('[data-tariff]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scopeInput.value = `Тариф: ${btn.dataset.tariff}`;
+        document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('lot').focus();
+      });
+    });
+
     document.getElementById('copyCalcToForm').addEventListener('click', () => {
-      const scopeInput = document.getElementById('scope');
-      scopeInput.value = `Расчёт: ${secEl.selectedOptions[0].textContent.trim()}, ${weightEl.value} кг, ${ptoEl.selectedOptions[0].textContent.trim()} (${totalEl.textContent})`;
+      const opt = serviceEl.selectedOptions[0];
+      scopeInput.value = `Расчёт: ${opt.textContent.trim()}, ${qtyEl.value} ${opt.dataset.unit}, ориентир ${totalEl.textContent}`;
       document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
     });
 
+    // Отправка в Apps Script
     const form = document.getElementById('intakeForm');
     const statusEl = document.getElementById('intakeStatus');
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusEl.className = 'status';
-      statusEl.textContent = 'Отправляем...';
+      statusEl.textContent = 'Отправляем в реестр...';
 
       const payload = {
         platform: document.getElementById('platform').value,
         lot: document.getElementById('lot').value.trim(),
-        scope: document.getElementById('scope').value.trim(),
+        scope: scopeInput.value.trim(),
         deadline: document.getElementById('deadline').value.trim()
       };
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
 
       try {
         const res = await fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-        const data = await res.json().catch(() => ({}));
+        clearTimeout(timeout);
+
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) {}
+
         if (res.ok && data.ok !== false) {
           statusEl.className = 'status ok';
-          statusEl.textContent = data.id ? `Принято в РЕЕСТР: ${data.id}` : 'Заявка отправлена.';
+          statusEl.textContent = data.id ? `Принято в РЕЕСТР: ${data.id}` : 'Заявка отправлена в реестр.';
           form.reset();
         } else {
           throw new Error(data.error || 'Ошибка ответа вебхука');
         }
       } catch (err) {
+        clearTimeout(timeout);
         statusEl.className = 'status err';
-        statusEl.textContent = 'Не удалось отправить: ' + err.message;
+        statusEl.textContent = err.name === 'AbortError'
+          ? 'Превышено время ожидания ответа от реестра.'
+          : 'Не удалось отправить: ' + err.message;
       }
     });
 
+    // Модалка оферты
     const modal = document.getElementById('offerModal');
     const openModal = (e) => { e?.preventDefault(); modal.classList.add('open'); };
     document.getElementById('openOffer').addEventListener('click', openModal);
