@@ -58,8 +58,21 @@
       text-decoration: none;
       color: var(--ink);
       display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: flex;
       align-items: baseline;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand strong { font-size: 20px; letter-spacing: 0.06em; }
@@ -311,8 +324,25 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#top" data-track="brand_click">
-        <strong>АСКО KZ</strong>
-        <span data-i18n="brandSub">ТОО ASKOKZ · ПТО по ИКС</span>
+        <svg class="logo-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <g transform="rotate(45 60 60)">
+            <!-- Верх (жёлтый) -->
+            <path d="M22 30 A8 8 0 0 1 30 22 L54 22 L54 34 L34 34 L34 54 L22 54 Z" fill="#facc15" />
+            <!-- Право (синий) -->
+            <path d="M66 22 L90 22 A8 8 0 0 1 98 30 L98 54 L86 54 L86 34 L66 34 Z" fill="#0ea5e9" />
+            <!-- Низ (чёрный с тонкой подсветкой для тёмного фона) -->
+            <path d="M98 66 L98 90 A8 8 0 0 1 90 98 L66 98 L66 86 L86 86 L86 66 Z" fill="#111827" stroke="#94a3b8" stroke-width="1.5" />
+            <!-- Лево (зелёный) -->
+            <path d="M54 98 L30 98 A8 8 0 0 1 22 90 L22 66 L34 66 L34 86 L54 86 Z" fill="#10b981" />
+            <!-- Разрез трубы (кольцо с просветом) -->
+            <circle cx="52" cy="52" r="16" stroke="#e2e8f0" stroke-width="8" fill="none" />
+            <circle cx="52" cy="52" r="16" stroke="#0f172a" stroke-width="5" fill="none" />
+          </g>
+        </svg>
+        <div class="brand-text">
+          <strong>АСКО KZ</strong>
+          <span data-i18n="brandSub">ТОО ASKOKZ · ПТО по ИКС</span>
+        </div>
       </a>
       <nav>
         <a href="#pricing" data-track="nav_pricing" data-i18n="navPricing">Расценки</a>
@@ -988,49 +1018,4 @@
       });
     });
 
-    document.querySelectorAll("[data-select-task]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = btn.getAttribute("data-select-task");
-        const cb = checklistEl.querySelector(`input[type="checkbox"][value="${val}"]`);
-        if (cb) cb.checked = true;
-        updateWaRequest();
-        document.getElementById("request").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    [checklistEl, projectInput, stageSelect, commentInput].forEach((el) => {
-      el.addEventListener("input", updateWaRequest);
-      el.addEventListener("change", updateWaRequest);
-    });
-
-    checklistEl.addEventListener("change", (e) => {
-      if (e.target.matches('input[type="checkbox"]')) {
-        trackEvent("checklist_toggle", { task: e.target.value, checked: e.target.checked });
-      }
-    });
-
-    waSendBtn.addEventListener("click", () => {
-      const checkedTasks = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.value);
-      trackEvent("whatsapp_click", { tasks: checkedTasks, stage: stageSelect.value, lang: currentLang });
-    });
-
-    copyMsgBtn.addEventListener("click", async () => {
-      const msg = buildMessage();
-      const d = I18N[currentLang];
-      try {
-        await navigator.clipboard.writeText(msg);
-        copyStatus.textContent = d.copied;
-      } catch {
-        copyStatus.textContent = d.copyFail;
-      }
-      trackEvent("copy_wa_message", { lang: currentLang });
-    });
-
-    document.querySelectorAll("[data-track]").forEach((el) => {
-      el.addEventListener("click", () => trackEvent(el.getAttribute("data-track")));
-    });
-
-    applyLanguage("ru");
-  </script>
-</body>
-</html>
+    document.querySelectorAll("[data-select-task]").forEach((btn) =>
