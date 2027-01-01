@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>АСКО KZ — ПТО на ИКС-аутсорсинг | ТОО ASKOKZ</title>
+  <title>АСКО KZ — ПТО на ИКС-аутсорсинг, расценки и образцы | ТОО ASKOKZ</title>
+  <meta name="description" content="ПТО на аутсорсе по ИКС, базовые расценки, примеры смет и исполнительной документации, аудит рисков, дома и пансионаты на Алаколе. ТОО ASKOKZ." />
   <style>
     :root {
       --bg: #0b1320;
@@ -13,12 +14,14 @@
       --muted: #b0c2d8;
       --accent: #38bdf8;
       --accent-2: #0ea5e9;
-      --line: rgba(148, 163, 184, 0.2);
+      --line: rgba(148, 163, 184, 0.22);
       --ok: #22c55e;
       --warn: #f59e0b;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -26,365 +29,679 @@
       color: var(--ink);
       line-height: 1.55;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
     header {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       backdrop-filter: blur(10px);
       background: rgba(11, 19, 32, 0.88);
       border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-    .brand { text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
     .brand strong { font-size: 20px; letter-spacing: 0.06em; }
     .brand span { font-size: 12px; color: var(--muted); }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
-    nav a:hover { color: var(--ink); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 18px; border-radius: 10px; border: 0; cursor: pointer;
-      font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.15s ease;
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
     }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061322; }
     .btn-primary:hover { filter: brightness(1.06); }
     .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
     .btn-ghost:hover { border-color: var(--accent); }
-    section { padding: 56px 0; }
-    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: start; }
-    h1 { margin: 0 0 14px; font-size: clamp(30px, 4.5vw, 48px); line-height: 1.12; }
-    h2 { margin: 0 0 20px; font-size: clamp(22px, 3vw, 32px); }
-    .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+
+    section { padding: 52px 0; }
+
+    .hero {
+      padding: 56px 0 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; }
+    h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+    .muted { color: var(--muted); }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .kpi strong { display: block; font-size: 18px; color: var(--accent); }
+    .kpi strong { display: block; font-size: 20px; color: var(--accent); }
     .kpi small { color: var(--muted); font-size: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-    .card-clickable {
-      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-      text-align: left; width: 100%; color: var(--ink); font-family: inherit;
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
     }
-    .card-clickable:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-clickable.active { border-color: var(--accent); background: var(--surface-2); }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .price-tag {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0 10px;
+    }
+
+    .price-tag span { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .list-clean {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .doc-preview {
+      background: #070d17;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #d6e6f8;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .checklist { display: grid; gap: 10px; margin: 14px 0 18px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); }
+    .check-item strong { display: block; font-size: 14px; }
+    .check-item span { display: block; font-size: 12px; color: var(--muted); }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .preview-box {
+      background: #070d17;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: #d6e6f8;
+      margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .status-note { font-size: 12px; color: var(--ok); min-height: 18px; margin-top: 8px; }
+
+    .analytics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .analytics-metrics { display: flex; flex-wrap: wrap; gap: 12px; }
     .pill {
-      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; margin-bottom: 12px; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
     }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    input, select, textarea {
-      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--surface-2); color: var(--ink); font-size: 14px; margin-bottom: 14px; font-family: inherit;
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
     }
-    textarea { min-height: 88px; resize: vertical; }
-    .status { margin-top: 10px; font-size: 14px; min-height: 20px; }
-    .status.ok { color: var(--ok); }
-    .status.warn { color: var(--warn); }
-    .status.err { color: #f87171; }
-    .calc-total { font-size: 32px; font-weight: 800; color: var(--accent); margin: 6px 0; }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
-    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
-    .modal {
-      position: fixed; inset: 0; z-index: 80; display: none; align-items: center;
-      justify-content: center; background: rgba(2, 6, 14, 0.72); padding: 16px;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-    }
-    .modal-box h4 { margin: 14px 0 6px; font-size: 15px; color: var(--ink); }
-    .modal-box p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+
     @media (max-width: 900px) {
-      .hero, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      nav { display: none; }
-      section { padding: 40px 0; }
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .kpi-grid, .fields { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" data-track="brand_click">
         <strong>АСКО KZ</strong>
-        <span>ИКС · Конструкции и ПТО</span>
+        <span>ТОО ASKOKZ · ПТО по ИКС</span>
       </a>
       <nav>
-        <a href="#scope">Направления</a>
-        <a href="#intake">Приём лота</a>
-        <a href="#calc">Калькулятор</a>
-        <a href="#tariffs">Форматы</a>
+        <a href="#pricing" data-track="nav_pricing">Расценки</a>
+        <a href="#samples" data-track="nav_samples">Примеры смет и актов</a>
+        <a href="#private" data-track="nav_private">Дома и Алаколь</a>
+        <a href="#request" data-track="nav_request">Чек-бокс и WhatsApp</a>
+        <a class="btn btn-primary" href="#request" data-track="nav_cta">Разобрать проект</a>
       </nav>
-      <a class="btn btn-primary" href="#intake">Отправить лот</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero container">
       <div>
-        <span class="pill">ТОО ASKOKZ · Специализация ИКС</span>
-        <h1>Конструкции для ИКС и ПТО-аутсорсинг под ключ</h1>
+        <div class="badge">ПТО ИКС · Прозрачные ориентиры · Без производства МК</div>
+        <h1>ПТО на аутсорсе по ИКС, аудит рисков и сопровождение стройки</h1>
         <p class="lead">
-          Изготавливаем металлоконструкции и элементы для инженерных коммуникаций (ОВ, ВК, ЭСН), разбираем лоты и закрываем исполнительную документацию (АОСР, КС-2/КС-3, ППР, ВИК).
+          Сразу показываем базовые расценки и образцы документов, чтобы вы понимали порядок цифр до звонка.
+          Разбираем проекты по ИКС (стоит ли браться за объём, где ошибки), а в частном секторе сопровождаем дома,
+          коттеджи и пансионаты на Алаколе.
         </p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn btn-primary" href="#intake">Загрузить лот в реестр</a>
-          <button class="btn btn-ghost" type="button" id="openOffer">Публичная оферта</button>
+        <div class="actions">
+          <a class="btn btn-primary" href="#request" data-track="hero_wa_scroll">Собрать вопросы в WhatsApp</a>
+          <a class="btn btn-ghost" href="#pricing" data-track="hero_pricing_scroll">Смотреть расценки</a>
         </div>
-        <div class="kpi-row">
-          <div class="kpi"><strong>ИКС</strong><small>ОВ · ВК · ЭСН</small></div>
-          <div class="kpi"><strong>ПТО + МК</strong><small>Исполнительная и цех</small></div>
-          <div class="kpi"><strong>РЕЕСТР</strong><small>Авто-ID ASK-XXXX</small></div>
-        </div>
-      </div>
-
-      <div class="card" id="intake">
-        <span class="pill">Быстрый приём лота</span>
-        <h2 style="font-size:22px;margin-bottom:14px;">Заявка на разбор ИКС</h2>
-        <form id="intakeForm">
-          <label for="platform">Площадка / источник</label>
-          <select id="platform" name="platform" required>
-            <option value="Генподряд ИКС">Генподряд ИКС</option>
-            <option value="Госзакуп / Самрук">Госзакуп / Самрук</option>
-            <option value="Прямой заказчик">Прямой заказчик</option>
-            <option value="Другое">Другое</option>
-          </select>
-          <label for="lot">Лот / ссылка / шифр объекта</label>
-          <input id="lot" name="lot" type="text" placeholder="Например: ЖК Керуен — ОВ/ВК" required />
-          <label for="scope">Задача (конструкции ИКС, КП, пакет ПТО)</label>
-          <textarea id="scope" name="scope" placeholder="Например: закладные/опоры ИКС + КП + АОСР и ППР" required></textarea>
-          <label for="deadline">Дедлайн</label>
-          <input id="deadline" name="deadline" type="text" placeholder="Например: 15.01.2027" />
-          <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%;">Отправить в реестр ASKOKZ</button>
-          <div class="status" id="intakeStatus" role="status"></div>
-        </form>
-      </div>
-    </section>
-
-    <section id="scope">
-      <div class="container">
-        <h2>Направления работы по ИКС</h2>
-        <div class="grid-4">
-          <button class="card card-clickable" type="button" data-service="iks_mfg">
-            <span class="pill">ИКС · Цех</span>
-            <h3>Конструкции ИКС</h3>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">Опоры, закладные, траверсы, площадки обслуживания и ограждения под сети.</p>
-            <div class="hint">Нажмите, чтобы выбрать →</div>
-          </button>
-          <button class="card card-clickable" type="button" data-service="kp_vor">
-            <span class="pill">КП / ВОР</span>
-            <h3>Разбор и КП</h3>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">Дефектовка спецификаций ИКС, раскрой/металлоёмкость и расчёт КП.</p>
-            <div class="hint">Нажмите, чтобы выбрать →</div>
-          </button>
-          <button class="card card-clickable" type="button" data-service="pto_stage">
-            <span class="pill">ПТО ИКС</span>
-            <h3>Исполнительная</h3>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">АОСР, ППР, схемы, паспорта качества, КС-2/КС-3 и пакет к АВР.</p>
-            <div class="hint">Нажмите, чтобы выбрать →</div>
-          </button>
-          <button class="card card-clickable" type="button" data-service="pto_audit">
-            <span class="pill">ВИК / Сдача</span>
-            <h3>Снятие «хвостов»</h3>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">Закрытие предписаний технадзора, сварка/ВИК и комплектация сдаточных папок.</p>
-            <div class="hint">Нажмите, чтобы выбрать →</div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="calc">
-      <div class="container">
-        <h2>Предварительный расчёт</h2>
-        <div class="grid-2">
-          <div class="card">
-            <label for="serviceType">Услуга / пакет</label>
-            <select id="serviceType">
-              <option value="tender_parse" data-rate="35000" data-unit="лот">Разбор лота и спецификации ИКС</option>
-              <option value="kp_vor" data-rate="65000" data-unit="лот">Разбор + КП и расчёт металлоёмкости</option>
-              <option value="iks_mfg" data-rate="220000" data-unit="партия">Изготовление конструкций ИКС (базовый пакет)</option>
-              <option value="pto_stage" data-rate="180000" data-unit="этап" selected>Пакет ПТО ИКС — закрытие этапа</option>
-              <option value="pto_month" data-rate="280000" data-unit="мес.">ПТО-аутсорсинг по ИКС (удалённо)</option>
-              <option value="pto_audit" data-rate="120000" data-unit="пакет">Аудит и снятие «хвостов» технадзора</option>
-            </select>
-            <label for="qty" id="qtyLabel">Количество (этап)</label>
-            <input id="qty" type="number" min="1" step="1" value="1" />
-            <label for="urgency">Срочность</label>
-            <select id="urgency">
-              <option value="1">Стандартный срок (×1.0)</option>
-              <option value="1.3">Срочно, до 48 часов (×1.3)</option>
-            </select>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <strong>100% ИКС</strong>
+            <small>ПТО и проверка рисков</small>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <span class="pill">Ориентир стоимости</span>
-              <div class="calc-total" id="calcTotal">180 000 ₸</div>
-              <p id="calcBreakdown" class="lead" style="font-size:14px;"></p>
+          <div class="kpi">
+            <strong>До входа</strong>
+            <small>Ошибки РД и маржа</small>
+          </div>
+          <div class="kpi">
+            <strong>B2B + Частные</strong>
+            <small>Сети, дома, Алаколь</small>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Зачем нужен разбор до старта</h3>
+        <p class="muted" style="margin-top:0;">
+          На ИКС и курортных объектах убытки чаще всего возникают из-за неучтённых врезок, пересечений и спорных смет.
+        </p>
+        <ul class="list-clean" style="margin-bottom:0;">
+          <li>Вердикт: стоит ли браться за объём и где узкие места.</li>
+          <li>Реестр ошибок/коллизий в чертежах и ведомостях.</li>
+          <li>Понимание трудоёмкости ПТО и закрытия КС-2/КС-3.</li>
+          <li>Чёткий список вопросов заказчику или подрядчику.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="pricing" class="container">
+      <h2>Базовые расценки (ориентиры)</h2>
+      <p class="lead">
+        Итоговая сумма фиксируется после просмотра объёма, состава РД/сметы и сроков сдачи. Валюта — ориентир в тенге (KZT).
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Аудит проекта и рисков ИКС</h3>
+          <div class="price-tag">от 120 000 ₸ <span>/ объект</span></div>
+          <ul class="list-clean">
+            <li>Разбор «стоит ли браться за объём»</li>
+            <li>Поиск ошибок, коллизий и дыр в РД</li>
+            <li>Список вопросов для защиты/тендера</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="audit_go_nogo" data-track="price_audit">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>ПТО на аутсорсе (ИКС)</h3>
+          <div class="price-tag">от 250 000 ₸ <span>/ мес</span></div>
+          <ul class="list-clean">
+            <li>Исполнительная: АОСР, схемы, журналы</li>
+            <li>Сверка объёмов и подготовка КС-2/КС-3</li>
+            <li>Отработка замечаний технадзора</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="exec_docs" data-track="price_pto">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Дома, коттеджи и Алаколь</h3>
+          <div class="price-tag">от 85 000 ₸ <span>/ этап или ревизия</span></div>
+          <ul class="list-clean">
+            <li>Проверка сметы и КП бригады</li>
+            <li>Контроль сетей (вода, септик/КНС, свет)</li>
+            <li>Сопровождение сезонных объектов на Алаколе</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="alakol_resort" data-track="price_private">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples" class="container">
+      <h2>Примеры смет, аудита и документов</h2>
+      <p class="lead">Короткие образцы формата, в котором мы выдаём разбор и комплекты закрытия.</p>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-doc="audit" data-track="doc_audit">Пример акта аудита рисков</button>
+          <button class="tab-btn" type="button" data-doc="estimate" data-track="doc_estimate">Пример сметы на ПТО / ревизию</button>
+          <button class="tab-btn" type="button" data-doc="exec" data-track="doc_exec">Состав исполнительного пакета</button>
+        </div>
+        <div class="doc-preview" id="docPreview"></div>
+      </div>
+    </section>
+
+    <section id="private" class="container">
+      <h2>Частный сектор: дома, коттеджи и пансионаты на Алаколе</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Дома и коттеджи</h3>
+          <p class="muted" style="margin-bottom:0;">
+            Разбираем сметы до старта, выявляем завышения и скрытые допработы, проверяем вводы коммуникаций и приёмку этапов.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Зоны отдыха и пансионаты на Алаколе</h3>
+          <p class="muted" style="margin-bottom:0;">
+            Учитываем короткое строительное окно, логистику, водоснабжение/канализацию и риски запуска к сезону.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="container">
+      <h2>Чек-бокс задач и отправка в WhatsApp</h2>
+      <p class="lead">Отметьте нужные пункты — сообщение с чёткими вопросами по заданиям соберётся автоматически.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Выберите задачи</h3>
+          <div class="checklist" id="serviceChecklist">
+            <label class="check-item">
+              <input type="checkbox" value="audit_go_nogo" checked data-question="Стоит ли браться за этот объём ИКС с учётом сроков, рисков и маржинальности?" />
+              <div>
+                <strong>Оценка «стоит ли браться за объём» (ИКС)</strong>
+                <span>Риски, нагрузка на ПТО и рентабельность до договора</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="errors_rd" checked data-question="Какие ошибки, коллизии и нестыковки есть в РД, спецификациях и ведомостях объёмов?" />
+              <div>
+                <strong>Выявление ошибок и коллизий в проекте</strong>
+                <span>Расхождения между чертежами, ТЗ, материалами и фактом</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="exec_docs" data-question="Какой состав исполнительной документации по ИКС требуется и в какие сроки его можно закрыть?" />
+              <div>
+                <strong>Исполнительная документация и КС-2/КС-3</strong>
+                <span>АОСР, схемы, журналы, акты, сопровождение сдачи</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="private_house" data-question="Насколько адекватна смета и этапы строительства дома/коттеджа — где риски переплат и переделок?" />
+              <div>
+                <strong>Разбор и сопровождение дома / коттеджа</strong>
+                <span>Аудит сметы бригады, контроль этапов и инженерных вводов</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="alakol_resort" data-question="Какие риски по сетям, логистике и сезонным срокам есть у объекта/пансионата на Алаколе и как выстроить сопровождение?" />
+              <div>
+                <strong>Пансионаты и базы отдыха на Алаколе</strong>
+                <span>Инженерные сети, сметы, сезонный график и приёмка до запуска</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="projectName">Объект / локация</label>
+              <input id="projectName" type="text" placeholder="Например: пансионат на Алаколе / коттедж / сети ВК" />
             </div>
-            <button class="btn btn-ghost" type="button" id="copyCalcToForm">Подставить расчёт в форму лота</button>
+            <div class="field">
+              <label for="stageSelect">Стадия</label>
+              <select id="stageSelect">
+                <option value="Оценка до старта / тендер">Оценка до старта / тендер</option>
+                <option value="В работе / монтаж">В работе / монтаж</option>
+                <option value="Сдача / закрытие этапов">Сдача / закрытие этапов</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="commentInput">Краткий комментарий (объёмы, сроки, вопросы)</label>
+              <textarea id="commentInput" rows="2" placeholder="Например: есть смета подрядчика, нужно проверить сети и риски до сезона."></textarea>
+            </div>
           </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Готовое сообщение для WhatsApp</h3>
+          <div class="preview-box" id="waPreview"></div>
+          <div class="actions" style="margin-bottom:0;">
+            <a class="btn btn-primary" id="waSendBtn" href="#" target="_blank" rel="noopener noreferrer">
+              Открыть в WhatsApp
+            </a>
+            <button class="btn btn-ghost" type="button" id="copyMsgBtn">Скопировать текст</button>
+          </div>
+          <div class="status-note" id="copyStatus"></div>
         </div>
       </div>
     </section>
 
-    <section id="tariffs">
-      <div class="container">
-        <h2>Форматы работы</h2>
-        <div class="grid-3">
-          <button class="card card-clickable" type="button" data-tariff="ИКС-КП: Разбор спецификации и КП (от 65 000 ₸)">
-            <span class="pill">ИКС-КП</span>
-            <h3>Разбор и КП</h3>
-            <p><strong>от 65 000 ₸</strong></p>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">Проверка ВОР/ТЗ, оценка рисков, расчёт конструкций и КП.</p>
-          </button>
-          <button class="card card-clickable" type="button" data-tariff="ИКС-ПТО-1: Закрытие этапа (от 180 000 ₸)">
-            <span class="pill">ИКС-ПТО-1</span>
-            <h3>Закрытие этапа</h3>
-            <p><strong>от 180 000 ₸</strong></p>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">АОСР, исполнительные схемы, реестры сертификатов и пакет к сдаче.</p>
-          </button>
-          <button class="card card-clickable" type="button" data-tariff="ИКС-ПТО-2: Ведение объекта (от 280 000 ₸ / мес.)">
-            <span class="pill">ИКС-ПТО-2</span>
-            <h3>Ведение ИКС</h3>
-            <p><strong>от 280 000 ₸ / мес.</strong></p>
-            <p class="lead" style="font-size:14px;margin-bottom:0;">Сопровождение ПТО + координация изготовления конструкций под объект.</p>
-          </button>
+    <section id="analytics" class="container">
+      <div class="card">
+        <div class="analytics-bar">
+          <div>
+            <strong>Локальный счётчик посещений и кликов</strong>
+            <div class="muted">Хранится в localStorage этого браузера (без внешних счётчиков)</div>
+          </div>
+          <div class="analytics-metrics" id="localStats">
+            <span class="pill">Визиты: 0</span>
+            <span class="pill">Клики: 0</span>
+            <span class="pill">Переходы в WA: 0</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div>© 2026 ТОО ASKOKZ. Конструкции ИКС и ПТО-аутсорсинг.</div>
-      <div><a href="#top" id="openOfferFooter" style="color:var(--accent);">Публичная оферта</a></div>
+    <div class="container">
+      <div><strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АСКО KZ</strong> · ПТО по ИКС, аудит рисков, дома и объекты на Алаколе</div>
+      <div style="margin-top:6px;">Перед публикацией замените <code>WA_PHONE</code> в скрипте ниже. Расценки носят ориентировочный характер.</div>
     </div>
   </footer>
 
-  <div class="modal" id="offerModal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 id="offerTitle" style="margin:0;">Публичная оферта ТОО ASKOKZ</h3>
-        <button class="btn btn-ghost" type="button" id="closeOffer">×</button>
-      </div>
-      <h4>1. Предмет</h4>
-      <p>ТОО ASKOKZ (Республика Казахстан) выполняет изготовление конструкций для инженерных коммуникаций (ИКС), разбор документации/КП и удалённое ПТО-сопровождение.</p>
-      <h4>2. Порядок акцепта</h4>
-      <p>Акцептом считается оплата счёта/аванса либо письменное подтверждение заявки с согласованным объёмом и сроком.</p>
-      <h4>3. Порядок работы и сдачи</h4>
-      <p>ПТО-документация передаётся в электронном виде (DOCX, XLSX, PDF), конструкции — по согласованным спецификациям и паспортам качества.</p>
-      <h4>4. Конфиденциальность</h4>
-      <p>Переданные чертежи, спецификации и ссылки на лоты не передаются третьим лицам вне команды исполнителей.</p>
-    </div>
-  </div>
-
   <script>
-    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwRfy9HF10fZfH8IZpuMLGpWKxaK1vno0pjLaVz_EEgrVjPk63CIC7yx74fLttUIThdKw/exec';
-    const serviceEl = document.getElementById('serviceType');
-    const qtyEl = document.getElementById('qty');
-    const qtyLabel = document.getElementById('qtyLabel');
-    const urgencyEl = document.getElementById('urgency');
-    const totalEl = document.getElementById('calcTotal');
-    const breakdownEl = document.getElementById('calcBreakdown');
-    const scopeInput = document.getElementById('scope');
+    // Замените на рабочий номер WhatsApp в международном формате без "+" и пробелов
+    const WA_PHONE = "77021124355";
+    const STORAGE_KEY = "asko_pto_analytics_v1";
 
-    function calc() {
-      const opt = serviceEl.selectedOptions[0];
-      const rate = Number(opt.dataset.rate);
-      const unit = opt.dataset.unit || 'шт.';
-      const qty = Math.max(1, Number(qtyEl.value) || 1);
-      const mult = Number(urgencyEl.value) || 1;
-      const sum = Math.round(rate * qty * mult);
-      qtyLabel.textContent = `Количество (${unit})`;
-      totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₸';
-      breakdownEl.textContent = `${opt.textContent.trim()}: ${rate.toLocaleString('ru-RU')} ₸ × ${qty} ${unit}` + (mult > 1 ? ` × ${mult} (срочно)` : '');
-    }
+    const DOC_SAMPLES = {
+      audit: [
+        "ОБРАЗЕЦ ЗАКЛЮЧЕНИЯ ПО РИСКАМ (ИКС / ТЕНДЕР)",
+        "--------------------------------------------------",
+        "1. Вердикт: ЖЁЛТЫЙ (брать только при фиксации допработ).",
+        "2. Коллизия: расхождение глубины заложения ВК и точки врезки на 0,65 м.",
+        "3. Риск: в ведомости не учтены колодцы/опоры и гидроиспытания.",
+        "4. Рекомендация: запросить у заказчика ответ по 3 пунктам до договора."
+      ].join("\n"),
+      estimate: [
+        "ОБРАЗЕЦ РАСЧЁТА СОПРОВОЖДЕНИЯ (ОРИЕНТИР)",
+        "--------------------------------------------------",
+        "1. Аудит РД и сметы (до входа)          — 120 000 ₸",
+        "2. Ведение ПТО по ИКС (1 мес)           — 250 000 ₸",
+        "3. Ревизия сметы/этапов дома или базы   —  85 000 ₸",
+        "Итого: зависит от объёма трасс, числа актов и сроков сдачи."
+      ].join("\n"),
+      exec: [
+        "СОСТАВ ПАКЕТА ИСПОЛНИТЕЛЬНОЙ ДОКУМЕНТАЦИИ",
+        "--------------------------------------------------",
+        "- Реестр исполнительной документации (ИКС)",
+        "- Акты освидетельствования скрытых работ (АОСР)",
+        "- Исполнительные схемы с привязками и отметками",
+        "- Журналы работ, паспорта/сертификаты, акты испытаний",
+        "- Комплект сверки под КС-2 / КС-3 и замечания технадзора"
+      ].join("\n")
+    };
 
-    [serviceEl, qtyEl, urgencyEl].forEach(el => el.addEventListener('input', calc));
-    calc();
-
-    document.querySelectorAll('[data-service]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-service]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if ([...serviceEl.options].some(o => o.value === btn.dataset.service)) {
-          serviceEl.value = btn.dataset.service;
-          calc();
-        }
-        document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    document.querySelectorAll('[data-tariff]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        scopeInput.value = `Формат: ${btn.dataset.tariff}`;
-        document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    document.getElementById('copyCalcToForm').addEventListener('click', () => {
-      const opt = serviceEl.selectedOptions[0];
-      const qty = Math.max(1, Number(qtyEl.value) || 1);
-      const unit = opt.dataset.unit || 'шт.';
-      const mult = Number(urgencyEl.value) || 1;
-      const sum = Math.round(Number(opt.dataset.rate) * qty * mult).toLocaleString('ru-RU');
-      scopeInput.value = `${opt.textContent.trim()} — ${qty} ${unit}, ориентир ${sum} ₸`;
-      document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    async function sendToRegistry(payload, signal) {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        signal
-      });
-      return { mode: 'no-cors', id: payload.id || '' };
-    }
-
-    const form = document.getElementById('intakeForm');
-    const statusEl = document.getElementById('intakeStatus');
-    const submitBtn = document.getElementById('submitBtn');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      statusEl.className = 'status';
-      statusEl.textContent = 'Отправляем в реестр...';
-      const payload = {
-        platform: document.getElementById('platform').value,
-        lot: document.getElementById('lot').value.trim(),
-        scope: scopeInput.value.trim(),
-        deadline: document.getElementById('deadline').value.trim(),
-        source: 'pto-landing-iks'
-      };
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
+    function loadStats() {
       try {
-        const result = await sendToRegistry(payload, controller.signal);
-        clearTimeout(timeout);
-        form.reset();
-        statusEl.className = result.mode === 'cors' ? 'status ok' : 'status warn';
-        statusEl.textContent = result.mode === 'cors'
-          ? (result.id ? `Принято в РЕЕСТР: ${result.id}` : 'Заявка принята в реестр.')
-          : 'Заявка отправлена (без подтверждения ID из-за CORS). Проверьте таблицу реестра.';
-      } catch (err) {
-        clearTimeout(timeout);
-        statusEl.className = 'status err';
-        statusEl.textContent = err.name === 'AbortError' ? 'Превышено время ожидания ответа от реестра.' : 'Не удалось отправить: ' + err.message;
-      } finally {
-        submitBtn.disabled = false;
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+          visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: []
+        };
+      } catch {
+        return { visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: [] };
+      }
+    }
+
+    function saveStats(stats) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+    }
+
+    function trackEvent(name, meta = {}) {
+      const stats = loadStats();
+      stats.clicks += 1;
+      if (name === "whatsapp_click") stats.waClicks += 1;
+      stats.events.push({ name, meta, ts: new Date().toISOString(), path: location.pathname + location.hash });
+      if (stats.events.length > 200) stats.events.shift();
+      saveStats(stats);
+      renderStats(stats);
+    }
+
+    function renderStats(stats) {
+      const el = document.getElementById("localStats");
+      if (!el) return;
+      el.innerHTML = [
+        `<span class="pill">Визиты: ${stats.visits}</span>`,
+        `<span class="pill">Клики: ${stats.clicks}</span>`,
+        `<span class="pill">Переходы в WA: ${stats.waClicks}</span>`
+      ].join("");
+    }
+
+    (() => {
+      const stats = loadStats();
+      stats.visits += 1;
+      stats.lastVisit = new Date().toISOString();
+      stats.events.push({ name: "page_view", meta: { referrer: document.referrer || "direct" }, ts: stats.lastVisit });
+      saveStats(stats);
+      renderStats(stats);
+    })();
+
+    // Вкладки примеров документов
+    const docPreview = document.getElementById("docPreview");
+    const tabBtns = [...document.querySelectorAll(".tab-btn")];
+    docPreview.textContent = DOC_SAMPLES.audit;
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        docPreview.textContent = DOC_SAMPLES[btn.dataset.doc] || "";
+      });
+    });
+
+    // Чек-бокс и WhatsApp
+    const checklistEl = document.getElementById("serviceChecklist");
+    const projectInput = document.getElementById("projectName");
+    const stageSelect = document.getElementById("stageSelect");
+    const commentInput = document.getElementById("commentInput");
+    const previewEl = document.getElementById("waPreview");
+    const waSendBtn = document.getElementById("waSendBtn");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function buildMessage() {
+      const checked = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')];
+      const project = projectInput.value.trim() || "не указан";
+      const stage = stageSelect.value;
+      const comment = commentInput.value.trim();
+
+      const lines = [
+        "Здравствуйте! Нужен разбор по ПТО / проекту — ТОО ASKOKZ.",
+        `Объект / локация: ${project}`,
+        `Стадия: ${stage}`,
+        ""
+      ];
+
+      if (checked.length) {
+        lines.push("Вопросы по выбранным задачам:");
+        checked.forEach((cb, i) => lines.push(`${i + 1}. ${cb.dataset.question}`));
+      } else {
+        lines.push("Задача: уточнить формат разбора и сопровождения.");
+      }
+
+      if (comment) lines.push("", `Комментарий: ${comment}`);
+      return lines.join("\n");
+    }
+
+    function updateWaRequest() {
+      const msg = buildMessage();
+      previewEl.textContent = msg;
+      waSendBtn.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll("[data-select-task]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-select-task");
+        const cb = checklistEl.querySelector(`input[type="checkbox"][value="${val}"]`);
+        if (cb) cb.checked = true;
+        updateWaRequest();
+        document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    [checklistEl, projectInput, stageSelect, commentInput].forEach((el) => {
+      el.addEventListener("input", updateWaRequest);
+      el.addEventListener("change", updateWaRequest);
+    });
+
+    checklistEl.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) {
+        trackEvent("checklist_toggle", { task: e.target.value, checked: e.target.checked });
       }
     });
 
-    const modal = document.getElementById('offerModal');
-    const openModal = (e) => { e?.preventDefault(); modal.classList.add('open'); };
-    document.getElementById('openOffer').addEventListener('click', openModal);
-    document.getElementById('openOfferFooter').addEventListener('click', openModal);
-    document.getElementById('closeOffer').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    waSendBtn.addEventListener("click", () => {
+      const checkedTasks = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.value);
+      trackEvent("whatsapp_click", { tasks: checkedTasks, stage: stageSelect.value });
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      const msg = buildMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyStatus.textContent = "Текст скопирован в буфер обмена.";
+      } catch {
+        copyStatus.textContent = "Не удалось скопировать автоматически — выделите текст выше.";
+      }
+      trackEvent("copy_wa_message");
+    });
+
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      el.addEventListener("click", () => trackEvent(el.getAttribute("data-track")));
+    });
+
+    updateWaRequest();
   </script>
 </body>
 </html>
