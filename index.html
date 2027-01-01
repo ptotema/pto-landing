@@ -137,3 +137,927 @@
     .btn-primary:hover { filter: brightness(1.06); }
     .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
     .btn-ghost:hover { border-color: var(--accent); }
+
+    section { padding: 52px 0; }
+
+    .hero {
+      padding: 56px 0 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; }
+    h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+    .muted { color: var(--muted); }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi strong { display: block; font-size: 20px; color: var(--accent); }
+    .kpi small { color: var(--muted); font-size: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .price-tag {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0 10px;
+    }
+
+    .price-tag span { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .list-clean {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .doc-preview {
+      background: #070d17;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #d6e6f8;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .checklist { display: grid; gap: 10px; margin: 14px 0 18px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); }
+    .check-item strong { display: block; font-size: 14px; }
+    .check-item span { display: block; font-size: 12px; color: var(--muted); }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .preview-box {
+      background: #070d17;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: #d6e6f8;
+      margin-bottom: 14px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .status-note { font-size: 12px; color: var(--ok); min-height: 18px; margin-top: 8px; }
+
+    .analytics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .analytics-metrics { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .kpi-grid, .fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" data-track="brand_click">
+        <svg class="logo-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <g transform="rotate(45 60 60)">
+            <!-- Верх (жёлтый) -->
+            <path d="M22 30 A8 8 0 0 1 30 22 L54 22 L54 34 L34 34 L34 54 L22 54 Z" fill="#facc15" />
+            <!-- Право (синий) -->
+            <path d="M66 22 L90 22 A8 8 0 0 1 98 30 L98 54 L86 54 L86 34 L66 34 Z" fill="#0ea5e9" />
+            <!-- Низ (чёрный с тонкой подсветкой для тёмного фона) -->
+            <path d="M98 66 L98 90 A8 8 0 0 1 90 98 L66 98 L66 86 L86 86 L86 66 Z" fill="#111827" stroke="#94a3b8" stroke-width="1.5" />
+            <!-- Лево (зелёный) -->
+            <path d="M54 98 L30 98 A8 8 0 0 1 22 90 L22 66 L34 66 L34 86 L54 86 Z" fill="#10b981" />
+          </g>
+        </svg>
+        <div class="brand-text">
+          <strong>АСКО KZ</strong>
+          <span data-i18n="brandSub">ТОО ASKOKZ · ПТО по ИКС</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#pricing" data-track="nav_pricing" data-i18n="navPricing">Расценки</a>
+        <a href="#samples" data-track="nav_samples" data-i18n="navSamples">Примеры смет и актов</a>
+        <a href="#private" data-track="nav_private" data-i18n="navPrivate">Дома и Алаколь</a>
+        <a href="#request" data-track="nav_request" data-i18n="navRequest">Чек-бокс и WhatsApp</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" type="button" data-lang="ru" data-track="lang_ru">RU</button>
+          <button class="lang-btn" type="button" data-lang="kk" data-track="lang_kk">ҚАЗ</button>
+        </div>
+        <a class="btn btn-primary" href="#request" data-track="nav_cta" data-i18n="navCta">Разобрать проект</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div>
+        <div class="badge" data-i18n="badge">ПТО ИКС · Разработка ППР · Без производства МК</div>
+        <h1 data-i18n="heroTitle">ПТО на аутсорсе по ИКС, ППР, аудит рисков и сопровождение объекта</h1>
+        <p class="lead" data-i18n="heroLead">
+          Сразу показываем базовые расценки и образцы документов, чтобы вы понимали порядок цифр до звонка.
+          Разбираем проекты по ИКС (стоит ли браться за объём, где ошибки), разрабатываем ППР, а в частном секторе
+          сопровождаем дома, коттеджи и пансионаты на Алаколе.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#request" data-track="hero_wa_scroll" data-i18n="heroBtnWa">Собрать вопросы в WhatsApp</a>
+          <a class="btn btn-ghost" href="#pricing" data-track="hero_pricing_scroll" data-i18n="heroBtnPrices">Смотреть расценки</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <strong>100% ИКС</strong>
+            <small data-i18n="kpi1">ПТО, ППР и риски</small>
+          </div>
+          <div class="kpi">
+            <strong data-i18n="kpi2Val">До входа</strong>
+            <small data-i18n="kpi2">Ошибки РД и маржа</small>
+          </div>
+          <div class="kpi">
+            <strong data-i18n="kpi3Val">B2B + Частные</strong>
+            <small data-i18n="kpi3">Сети, дома, Алаколь</small>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 data-i18n="asideTitle">Зачем нужен разбор до старта</h3>
+        <p class="muted" style="margin-top:0;" data-i18n="asideLead">
+          На ИКС и курортных объектах убытки чаще всего возникают из-за неучтённых врезок, пересечений и спорных смет.
+        </p>
+        <ul class="list-clean" style="margin-bottom:0;">
+          <li data-i18n="aside1">Вердикт: стоит ли браться за объём и где узкие места.</li>
+          <li data-i18n="aside2">Реестр ошибок/коллизий в чертежах и ведомостях.</li>
+          <li data-i18n="aside3">Разработка ППР и понимание трудоёмкости КС-2/КС-3.</li>
+          <li data-i18n="aside4">Геодезическая съёмка — через лицензированных партнёров или заказчика.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="pricing" class="container">
+      <h2 data-i18n="pricingTitle">Базовые расценки (ориентиры)</h2>
+      <p class="lead" data-i18n="pricingLead">
+        Итоговая сумма фиксируется после просмотра объёма, состава РД/сметы и сроков сдачи. Валюта — ориентир в тенге (KZT).
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="p1Title">Аудит проекта и рисков ИКС</h3>
+          <div class="price-tag"><span data-i18n="from">от</span> 120 000 ₸ <span data-i18n="p1Unit">/ объект</span></div>
+          <ul class="list-clean">
+            <li data-i18n="p1b1">Разбор «стоит ли браться за объём»</li>
+            <li data-i18n="p1b2">Поиск ошибок, коллизий и дыр в РД</li>
+            <li data-i18n="p1b3">Список вопросов для защиты/тендера</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="audit_go_nogo" data-track="price_audit" data-i18n="selectBtn">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="p2Title">ПТО на аутсорсе и ППР (ИКС)</h3>
+          <div class="price-tag"><span data-i18n="from">от</span> 250 000 ₸ <span data-i18n="p2Unit">/ мес</span></div>
+          <ul class="list-clean">
+            <li data-i18n="p2b1">Разработка ППР на виды работ ИКС</li>
+            <li data-i18n="p2b2">Исполнительная: АОСР, схемы, журналы, КС-2/КС-3</li>
+            <li data-i18n="p2b3">Полевая геосъёмка — по субподряду / заказчиком</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="ppr_dev" data-track="price_pto" data-i18n="selectBtn">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="p3Title">Дома, коттеджи и Алаколь</h3>
+          <div class="price-tag"><span data-i18n="from">от</span> 85 000 ₸ <span data-i18n="p3Unit">/ этап или ревизия</span></div>
+          <ul class="list-clean">
+            <li data-i18n="p3b1">Проверка сметы и КП бригады</li>
+            <li data-i18n="p3b2">Контроль сетей (вода, септик/КНС, свет)</li>
+            <li data-i18n="p3b3">Сопровождение сезонных объектов на Алаколе</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-select-task="alakol_resort" data-track="price_private" data-i18n="selectBtn">
+            Выбрать в чек-боксе
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples" class="container">
+      <h2 data-i18n="samplesTitle">Примеры смет, аудита и документов</h2>
+      <p class="lead" data-i18n="samplesLead">Короткие образцы формата, в котором мы выдаём разбор, ППР и комплекты закрытия.</p>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-doc="audit" data-track="doc_audit" data-i18n="tabAudit">Пример акта аудита рисков</button>
+          <button class="tab-btn" type="button" data-doc="estimate" data-track="doc_estimate" data-i18n="tabEstimate">Пример сметы на ПТО / ППР</button>
+          <button class="tab-btn" type="button" data-doc="exec" data-track="doc_exec" data-i18n="tabExec">Состав ППР и исполнительного пакета</button>
+        </div>
+        <div class="doc-preview" id="docPreview"></div>
+      </div>
+    </section>
+
+    <section id="private" class="container">
+      <h2 data-i18n="privateTitle">Частный сектор: дома, коттеджи и пансионаты на Алаколе</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="houseTitle">Дома и коттеджи</h3>
+          <p class="muted" style="margin-bottom:0;" data-i18n="houseText">
+            Разбираем сметы до старта, выявляем завышения и скрытые допработы, проверяем вводы коммуникаций и приёмку этапов.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="alakolTitle">Зоны отдыха и пансионаты на Алаколе</h3>
+          <p class="muted" style="margin-bottom:0;" data-i18n="alakolText">
+            Учитываем короткое строительное окно, логистику, водоснабжение/канализацию и риски запуска к сезону.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="container">
+      <h2>Чек-бокс задач и отправка в WhatsApp</h2>
+      <p class="lead" data-i18n="reqLead">Отметьте нужные пункты — сообщение с чёткими вопросами по заданиям соберётся автоматически.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="step1">1. Выберите задачи</h3>
+          <div class="checklist" id="serviceChecklist">
+            <label class="check-item">
+              <input type="checkbox" value="audit_go_nogo" checked />
+              <div>
+                <strong data-i18n="c1Title">Оценка «стоит ли браться за объём» (ИКС)</strong>
+                <span data-i18n="c1Sub">Риски, нагрузка на ПТО и рентабельность до договора</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="ppr_dev" checked />
+              <div>
+                <strong data-i18n="c2Title">Разработка ППР по ИКС</strong>
+                <span data-i18n="c2Sub">Проекты производства работ под согласование и монтаж</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="errors_rd" />
+              <div>
+                <strong data-i18n="c3Title">Выявление ошибок и коллизий в проекте</strong>
+                <span data-i18n="c3Sub">Расхождения между чертежами, ТЗ, материалами и фактом</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="exec_docs" />
+              <div>
+                <strong data-i18n="c4Title">Исполнительная документация и КС-2/КС-3</strong>
+                <span data-i18n="c4Sub">АОСР, схемы, журналы, акты; геосъёмка — через лицензированных партнёров</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="private_house" />
+              <div>
+                <strong data-i18n="c5Title">Разбор и сопровождение дома / коттеджа</strong>
+                <span data-i18n="c5Sub">Аудит сметы бригады, контроль этапов и инженерных вводов</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" value="alakol_resort" />
+              <div>
+                <strong data-i18n="c6Title">Пансионаты и базы отдыха на Алаколе</strong>
+                <span data-i18n="c6Sub">Инженерные сети, сметы, сезонный график и приёмка до запуска</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="projectName" data-i18n="lblProject">Объект / локация</label>
+              <input id="projectName" type="text" data-i18n-ph="phProject" placeholder="Например: пансионат на Алаколе / коттедж / сети ВК" />
+            </div>
+            <div class="field">
+              <label for="stageSelect" data-i18n="lblStage">Стадия</label>
+              <select id="stageSelect">
+                <option value="stage1" data-i18n="stage1">Оценка до старта / тендер</option>
+                <option value="stage2" data-i18n="stage2">В работе / монтаж</option>
+                <option value="stage3" data-i18n="stage3">Сдача / закрытие этапов</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="commentInput" data-i18n="lblComment">Краткий комментарий (объёмы, сроки, вопросы)</label>
+              <textarea id="commentInput" rows="2" data-i18n-ph="phComment" placeholder="Например: нужен ППР на прокладку ВК и проверка сметы до сезона."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="step2">2. Готовое сообщение для WhatsApp</h3>
+          <div class="preview-box" id="waPreview"></div>
+          <div class="actions" style="margin-bottom:0;">
+            <a class="btn btn-primary" id="waSendBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="waBtn">
+              Открыть в WhatsApp
+            </a>
+            <button class="btn btn-ghost" type="button" id="copyMsgBtn" data-i18n="copyBtn">Скопировать текст</button>
+          </div>
+          <div class="status-note" id="copyStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analytics" class="container">
+      <div class="card">
+        <div class="analytics-bar">
+          <div>
+            <strong data-i18n="statsTitle">Статистика браузера</strong>
+            <div class="muted" data-i18n="statsSub">Локальный счётчик посещений и кликов (localStorage)</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div class="analytics-metrics" id="localStats" style="display:none;"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="toggleStatsBtn" data-i18n="showBtn">Показать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div data-i18n="footerTop"><strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АСКО KZ</strong> · ПТО по ИКС, ППР, аудит рисков, дома и объекты на Алаколе</div>
+      <div style="margin-top:6px;">
+        WhatsApp: <a href="https://wa.me/77021124355" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">+7 702 112 43 55</a> · <span data-i18n="footerNote">Расценки ориентировочные · Геодезическая съёмка — по субподряду / заказчиком.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WA_PHONE = "77021124355";
+    const STORAGE_KEY = "asko_pto_analytics_v1";
+    let currentLang = "ru";
+    let activeDoc = "audit";
+
+    const I18N = {
+      ru: {
+        title: "АСКО KZ — ПТО на ИКС-аутсорсинг, ППР, расценки и образцы | ТОО ASKOKZ",
+        brandSub: "ТОО ASKOKZ · ПТО по ИКС",
+        navPricing: "Расценки",
+        navSamples: "Примеры смет и актов",
+        navPrivate: "Дома и Алаколь",
+        navRequest: "Чек-бокс и WhatsApp",
+        navCta: "Разобрать проект",
+        badge: "ПТО ИКС · Разработка ППР · Без производства МК",
+        heroTitle: "ПТО на аутсорсе по ИКС, ППР, аудит рисков и сопровождение объекта",
+        heroLead: "Сразу показываем базовые расценки и образцы документов, чтобы вы понимали порядок цифр до звонка. Разбираем проекты по ИКС (стоит ли браться за объём, где ошибки), разрабатываем ППР, а в частном секторе сопровождаем дома, коттеджи и пансионаты на Алаколе.",
+        heroBtnWa: "Собрать вопросы в WhatsApp",
+        heroBtnPrices: "Смотреть расценки",
+        kpi1: "ПТО, ППР и риски",
+        kpi2Val: "До входа",
+        kpi2: "Ошибки РД и маржа",
+        kpi3Val: "B2B + Частные",
+        kpi3: "Сети, дома, Алаколь",
+        asideTitle: "Зачем нужен разбор до старта",
+        asideLead: "На ИКС и курортных объектах убытки чаще всего возникают из-за неучтённых врезок, пересечений и спорных смет.",
+        aside1: "Вердикт: стоит ли браться за объём и где узкие места.",
+        aside2: "Реестр ошибок/коллизий в чертежах и ведомостях.",
+        aside3: "Разработка ППР и понимание трудоёмкости КС-2/КС-3.",
+        aside4: "Геодезическая съёмка — через лицензированных партнёров или заказчика.",
+        pricingTitle: "Базовые расценки (ориентиры)",
+        pricingLead: "Итоговая сумма фиксируется после просмотра объёма, состава РД/сметы и сроков сдачи. Валюта — ориентир в тенге (KZT).",
+        from: "от",
+        p1Title: "Аудит проекта и рисков ИКС",
+        p1Unit: "/ объект",
+        p1b1: "Разбор «стоит ли браться за объём»",
+        p1b2: "Поиск ошибок, коллизий и дыр в РД",
+        p1b3: "Список вопросов для защиты/тендера",
+        p2Title: "ПТО на аутсорсе и ППР (ИКС)",
+        p2Unit: "/ мес",
+        p2b1: "Разработка ППР на виды работ ИКС",
+        p2b2: "Исполнительная: АОСР, схемы, журналы, КС-2/КС-3",
+        p2b3: "Полевая геосъёмка — по субподряду / заказчиком",
+        p3Title: "Дома, коттеджи и Алаколь",
+        p3Unit: "/ этап или ревизия",
+        p3b1: "Проверка сметы и КП бригады",
+        p3b2: "Контроль сетей (вода, септик/КНС, свет)",
+        p3b3: "Сопровождение сезонных объектов на Алаколе",
+        selectBtn: "Выбрать в чек-боксе",
+        samplesTitle: "Примеры смет, аудита и документов",
+        samplesLead: "Короткие образцы формата, в котором мы выдаём разбор, ППР и комплекты закрытия.",
+        tabAudit: "Пример акта аудита рисков",
+        tabEstimate: "Пример сметы на ПТО / ППР",
+        tabExec: "Состав ППР и исполнительного пакета",
+        privateTitle: "Частный сектор: дома, коттеджи и пансионаты на Алаколе",
+        houseTitle: "Дома и коттеджи",
+        houseText: "Разбираем сметы до старта, выявляем завышения и скрытые допработы, проверяем вводы коммуникаций и приёмку этапов.",
+        alakolTitle: "Зоны отдыха и пансионаты на Алаколе",
+        alakolText: "Учитываем короткое строительное окно, логистику, водоснабжение/канализацию и риски запуска к сезону.",
+        reqTitle: "Чек-бокс задач и отправка в WhatsApp",
+        reqLead: "Отметьте нужные пункты — сообщение с чёткими вопросами по заданиям соберётся автоматически.",
+        step1: "1. Выберите задачи",
+        step2: "2. Готовое сообщение для WhatsApp",
+        c1Title: "Оценка «стоит ли браться за объём» (ИКС)",
+        c1Sub: "Риски, нагрузка на ПТО и рентабельность до договора",
+        c2Title: "Разработка ППР по ИКС",
+        c2Sub: "Проекты производства работ под согласование и монтаж",
+        c3Title: "Выявление ошибок и коллизий в проекте",
+        c3Sub: "Расхождения между чертежами, ТЗ, материалами и фактом",
+        c4Title: "Исполнительная документация и КС-2/КС-3",
+        c4Sub: "АОСР, схемы, журналы, акты; геосъёмка — через лицензированных партнёров",
+        c5Title: "Разбор и сопровождение дома / коттеджа",
+        c5Sub: "Аудит сметы бригады, контроль этапов и инженерных вводов",
+        c6Title: "Пансионаты и базы отдыха на Алаколе",
+        c6Sub: "Инженерные сети, сметы, сезонный график и приёмка до запуска",
+        lblProject: "Объект / локация",
+        phProject: "Например: пансионат на Алаколе / коттедж / сети ВК",
+        lblStage: "Стадия",
+        stage1: "Оценка до старта / тендер",
+        stage2: "В работе / монтаж",
+        stage3: "Сдача / закрытие этапов",
+        lblComment: "Краткий комментарий (объёмы, сроки, вопросы)",
+        phComment: "Например: нужен ППР на прокладку ВК и проверка сметы до сезона.",
+        waBtn: "Открыть в WhatsApp",
+        copyBtn: "Скопировать текст",
+        copied: "Текст скопирован в буфер обмена.",
+        copyFail: "Не удалось скопировать автоматически — выделите текст выше.",
+        statsTitle: "Статистика браузера",
+        statsSub: "Локальный счётчик посещений и кликов (localStorage)",
+        showBtn: "Показать",
+        hideBtn: "Скрыть",
+        visits: "Визиты",
+        clicks: "Клики",
+        waClicks: "Переходы в WA",
+        footerTop: "<strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АСКО KZ</strong> · ПТО по ИКС, ППР, аудит рисков, дома и объекты на Алаколе",
+        footerNote: "Расценки ориентировочные · Геодезическая съёмка — по субподряду / заказчиком.",
+        waHeader: "Здравствуйте! Нужен разбор по ПТО / проекту — ТОО ASKOKZ.",
+        waObj: "Объект / локация",
+        waStage: "Стадия",
+        waQuestions: "Вопросы по выбранным задачам:",
+        waFallback: "Задача: уточнить формат разбора и сопровождения.",
+        waComment: "Комментарий",
+        noProject: "не указан",
+        questions: {
+          audit_go_nogo: "Стоит ли браться за этот объём ИКС с учётом сроков, рисков и маржинальности?",
+          ppr_dev: "Какой состав и сроки разработки ППР по ИКС (технология, ТБ, временные сети) под наш объект?",
+          errors_rd: "Какие ошибки, коллизии и нестыковки есть в РД, спецификациях и ведомостях объёмов?",
+          exec_docs: "Какой состав исполнительной документации по ИКС требуется и как закрыть геодезическую съёмку по субподряду?",
+          private_house: "Насколько адекватна смета и этапы строительства дома/коттеджа — где риски переплат и переделок?",
+          alakol_resort: "Какие риски по сетям, логистике и сезонным срокам есть у объекта/пансионата на Алаколе и как выстроить сопровождение?"
+        },
+        docs: {
+          audit: [
+            "ОБРАЗЕЦ ЗАКЛЮЧЕНИЯ ПО РИСКАМ (ИКС / ТЕНДЕР)",
+            "--------------------------------------------------",
+            "1. Вердикт: ЖЁЛТЫЙ (брать только при фиксации допработ).",
+            "2. Коллизия: расхождение глубины заложения ВК и точки врезки на 0,65 м.",
+            "3. Риск: в ведомости не учтены колодцы/опоры и гидроиспытания.",
+            "4. Рекомендация: запросить у заказчика ответ по 3 пунктам до договора."
+          ].join("\n"),
+          estimate: [
+            "ОБРАЗЕЦ РАСЧЁТА СОПРОВОЖДЕНИЯ (ОРИЕНТИР)",
+            "--------------------------------------------------",
+            "1. Аудит РД и сметы (до входа)          — 120 000 ₸",
+            "2. Разработка ППР / ведение ПТО (1 мес) — 250 000 ₸",
+            "3. Ревизия сметы/этапов дома или базы   —  85 000 ₸",
+            "Итого: зависит от объёма трасс, числа актов и сроков сдачи."
+          ].join("\n"),
+          exec: [
+            "СОСТАВ ППР И ИСПОЛНИТЕЛЬНОГО ПАКЕТА",
+            "--------------------------------------------------",
+            "- ППР: технология работ, схемы расстановки техники, ТБ и охрана труда",
+            "- Реестр исполнительной документации (ИКС) и АОСР",
+            "- Проверка и сведение схем (полевая геосъёмка — лицензиатом / заказчиком)",
+            "- Журналы работ, паспорта/сертификаты, акты испытаний",
+            "- Комплект сверки под КС-2 / КС-3 и замечания технадзора"
+          ].join("\n")
+        }
+      },
+      kk: {
+        title: "АСКО KZ — ИКС бойынша ПТО аутсорсинг, ӨЖЖ, бағалар және үлгілер | ТОО ASKOKZ",
+        brandSub: "ТОО ASKOKZ · ИКС бойынша ПТО",
+        navPricing: "Бағалар",
+        navSamples: "Смета және акт үлгілері",
+        navPrivate: "Үйлер және Алакөл",
+        navRequest: "Чек-бокс және WhatsApp",
+        navCta: "Жобаны талдау",
+        badge: "ИКС ПТО · ӨЖЖ әзірлеу · МК өндірісінсіз",
+        heroTitle: "ИКС бойынша ПТО аутсорсинг, ӨЖЖ, тәуекел аудиті және сүйемелдеу",
+        heroLead: "Қоңырау шалмай-ақ бағдарды түсіну үшін базалық бағалар мен құжат үлгілерін бірден көрсетеміз. ИКС жобаларын талдаймыз (көлемге кіруге тұра ма, қателер қайда), ӨЖЖ әзірлейміз, ал жеке секторда үйлер, коттедждер мен Алакөлдегі пансионаттарды сүйемелдейміз.",
+        heroBtnWa: "WhatsApp-қа сұрақ жинау",
+        heroBtnPrices: "Бағаларды көру",
+        kpi1: "ПТО, ӨЖЖ және тәуекел",
+        kpi2Val: "Бастауға дейін",
+        kpi2: "ЖҚ қателері мен маржа",
+        kpi3Val: "B2B + Жеке",
+        kpi3: "Желі, үй, Алакөл",
+        asideTitle: "Бастамас бұрын талдау не үшін керек",
+        asideLead: "ИКС пен демалыс нысандарында шығын көбіне ескерілмеген қиылыстар мен даулы сметалардан шығады.",
+        aside1: "Қорытынды: көлемге кіруге тұра ма және әлсіз тұстары қайда.",
+        aside2: "Сызба мен ведомостағы қателер/коллизиялар тізімі.",
+        aside3: "ӨЖЖ әзірлеу және КС-2/КС-3 еңбек сыйымдылығы.",
+        aside4: "Геодезиялық түсірілім — лицензияланған серіктес немесе тапсырыс беруші арқылы.",
+        pricingTitle: "Базалық бағалар (бағдар)",
+        pricingLead: "Нақты сома көлем, ЖҚ/смета құрамы және тапсыру мерзімі қаралған соң бекітіледі. Валюта — теңге (KZT).",
+        from: "бастап",
+        p1Title: "ИКС жобасы мен тәуекел аудиті",
+        p1Unit: "/ нысан",
+        p1b1: "«Көлемге кіруге тұра ма» талдауы",
+        p1b2: "ЖҚ-дағы қателер мен коллизияларды табу",
+        p1b3: "Тендер/қорғау үшін сұрақтар тізімі",
+        p2Title: "ПТО аутсорсинг және ӨЖЖ (ИКС)",
+        p2Unit: "/ ай",
+        p2b1: "ИКС жұмыс түрлеріне ӨЖЖ әзірлеу",
+        p2b2: "Атқарушы құжаттама: АОСР, схема, журнал, КС-2/КС-3",
+        p2b3: "Далалық түсірілім — қосалқы мердігер / тапсырыс беруші",
+        p3Title: "Үйлер, коттедждер және Алакөл",
+        p3Unit: "/ кезең немесе тексеру",
+        p3b1: "Бригада сметасы мен КК тексеру",
+        p3b2: "Желілерді бақылау (су, септик/КНС, электр)",
+        p3b3: "Алакөлдегі маусымдық нысандарды сүйемелдеу",
+        selectBtn: "Чек-бокста таңдау",
+        samplesTitle: "Смета, аудит және құжат үлгілері",
+        samplesLead: "Талдау, ӨЖЖ және жабу пакеттері берілетін қысқаша формат үлгілері.",
+        tabAudit: "Тәуекел аудиті актісінің үлгісі",
+        tabEstimate: "ПТО / ӨЖЖ смета үлгісі",
+        tabExec: "ӨЖЖ және атқарушы пакет құрамы",
+        privateTitle: "Жеке сектор: үйлер, коттедждер және Алакөлдегі пансионаттар",
+        houseTitle: "Үйлер мен коттедждер",
+        houseText: "Бастамас бұрын сметаны талдаймыз, артық шығындарды анықтаймыз, желі кірістері мен кезеңдерді қабылдауды тексереміз.",
+        alakolTitle: "Демалыс аймақтары мен Алакөлдегі пансионаттар",
+        alakolText: "Қысқа құрылыс кезеңін, логистиканы, су/кәріз желілерін және маусымға дайындық тәуекелдерін ескереміз.",
+        reqTitle: "Міндеттер чек-боксы және WhatsApp-қа жіберу",
+        reqLead: "Қажетті тармақтарды белгілеңіз — нақты сұрақтары бар хабарлама автоматты жиналады.",
+        step1: "1. Міндеттерді таңдаңыз",
+        step2: "2. WhatsApp-қа дайын хабарлама",
+        c1Title: "«Көлемге кіруге тұра ма» бағалау (ИКС)",
+        c1Sub: "Шартқа дейінгі тәуекел, ПТО жүктемесі және маржа",
+        c2Title: "ИКС бойынша ӨЖЖ әзірлеу",
+        c2Sub: "Келісу және монтажға арналған жұмыс жүргізу жобалары",
+        c3Title: "Жобадағы қателер мен коллизияларды анықтау",
+        c3Sub: "Сызба, ТТ, материал және нақты орындалу айырмасы",
+        c4Title: "Атқарушы құжаттама және КС-2/КС-3",
+        c4Sub: "АОСР, схема, журнал, акт; геодезия — лицензиялы серіктес арқылы",
+        c5Title: "Үй / коттеджді талдау және сүйемелдеу",
+        c5Sub: "Бригада сметасының аудиті, кезеңдер мен желі кірістері",
+        c6Title: "Алакөлдегі пансионаттар мен демалыс базалары",
+        c6Sub: "Инженерлік желі, смета, маусымдық кесте және қабылдау",
+        lblProject: "Нысан / орналасқан жері",
+        phProject: "Мысалы: Алакөлдегі пансионат / коттедж / ВК желісі",
+        lblStage: "Кезең",
+        stage1: "Бастауға дейін / тендер",
+        stage2: "Жұмыста / монтаж",
+        stage3: "Тапсыру / кезеңді жабу",
+        lblComment: "Қысқаша түсініктеме (көлем, мерзім, сұрақтар)",
+        phComment: "Мысалы: ВК төсеуге ӨЖЖ және маусымға дейін смета тексеру керек.",
+        waBtn: "WhatsApp-та ашу",
+        copyBtn: "Мәтінді көшіру",
+        copied: "Мәтін алмасу буферіне көшірілді.",
+        copyFail: "Автоматты көшіру сәтсіз — жоғарыдағы мәтінді бөлектеңіз.",
+        statsTitle: "Браузер статистикасы",
+        statsSub: "Кіру және басулардың жергілікті есептегіші (localStorage)",
+        showBtn: "Көрсету",
+        hideBtn: "Жасыру",
+        visits: "Кірулер",
+        clicks: "Басулар",
+        waClicks: "WA өтулер",
+        footerTop: "<strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АСКО KZ</strong> · ИКС ПТО, ӨЖЖ, тәуекел аудиті, үйлер және Алакөл нысандары",
+        footerNote: "Бағалар бағдарлы · Геодезиялық түсірілім — қосалқы мердігер / тапсырыс беруші арқылы.",
+        waHeader: "Сәлеметсіз бе! ПТО / жоба бойынша талдау керек — ТОО ASKOKZ.",
+        waObj: "Нысан / орналасқан жері",
+        waStage: "Кезең",
+        waQuestions: "Таңдалған міндеттер бойынша сұрақтар:",
+        waFallback: "Міндет: талдау және сүйемелдеу форматын нақтылау.",
+        waComment: "Түсініктеме",
+        noProject: "көрсетілмеген",
+        questions: {
+          audit_go_nogo: "Мерзім, тәуекел және маржаны ескергенде осы ИКС көлеміне кіруге тұра ма?",
+          ppr_dev: "Нысанға ИКС бойынша ӨЖЖ құрамы мен мерзімі қандай (технология, ҚТ, уақытша желі)?",
+          errors_rd: "ЖҚ, спецификация және көлем ведомосында қандай қате мен коллизия бар?",
+          exec_docs: "ИКС бойынша атқарушы құжаттама құрамы қандай және геодезияны қосалқы мердігермен қалай жабуға болады?",
+          private_house: "Үй/коттедж сметасы мен кезеңдері қаншалықты нақты — артық төлем қаупі қайда?",
+          alakol_resort: "Алакөлдегі пансионат/нысанның желі, логистика және маусымдық тәуекелдері қандай?"
+        },
+        docs: {
+          audit: [
+            "ТӘУЕКЕЛ АУДИТІ ҚОРЫТЫНДЫСЫНЫҢ ҮЛГІСІ (ИКС / ТЕНДЕР)",
+            "--------------------------------------------------",
+            "1. Қорытынды: САРЫ (қосымша жұмысты бекіткенде ғана алу).",
+            "2. Коллизия: ВК тереңдігі мен қосылу нүктесі 0,65 м айырма.",
+            "3. Тәуекел: ведомоста құдық/тірек және гидравликалық сынақ жоқ.",
+            "4. Ұсыныс: шартқа дейін тапсырыс берушіден 3 сұраққа жауап алу."
+          ].join("\n"),
+          estimate: [
+            "СҮЙЕМЕЛДЕУ ЕСЕБІНІҢ ҮЛГІСІ (БАҒДАР)",
+            "--------------------------------------------------",
+            "1. ЖҚ және смета аудиті (кіруге дейін)  — 120 000 ₸",
+            "2. ӨЖЖ әзірлеу / ПТО жүргізу (1 ай)    — 250 000 ₸",
+            "3. Үй немесе база смета/кезең тексеруі —  85 000 ₸",
+            "Қорытынды: трасса көлемі, акт саны және мерзімге байланысты."
+          ].join("\n"),
+          exec: [
+            "ӨЖЖ ЖӘНЕ АТҚАРУШЫ ПАКЕТ ҚҰРАМЫ",
+            "--------------------------------------------------",
+            "- ӨЖЖ: жұмыс технологиясы, техника схемасы, ҚТ және еңбек қорғау",
+            "- ИКС атқарушы құжаттама тізімі және АОСР",
+            "- Схеманы тексеру/біріктіру (далалық түсірілім — лицензиялы маман / тапсырыс беруші)",
+            "- Жұмыс журналдары, паспорт/сертификат, сынақ актілері",
+            "- КС-2 / КС-3 салыстыру жиынтығы және техқадағалау ескертулері"
+          ].join("\n")
+        }
+      }
+    };
+
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+          visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: []
+        };
+      } catch {
+        return { visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: [] };
+      }
+    }
+
+    function saveStats(stats) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+    }
+
+    function trackEvent(name, meta = {}) {
+      const stats = loadStats();
+      stats.clicks += 1;
+      if (name === "whatsapp_click") stats.waClicks += 1;
+      stats.events.push({ name, meta, ts: new Date().toISOString(), path: location.pathname + location.hash });
+      if (stats.events.length > 200) stats.events.shift();
+      saveStats(stats);
+      renderStats(stats);
+    }
+
+    function renderStats(stats) {
+      const el = document.getElementById("localStats");
+      if (!el) return;
+      const d = I18N[currentLang];
+      el.innerHTML = [
+        `<span class="pill">${d.visits}: ${stats.visits}</span>`,
+        `<span class="pill">${d.clicks}: ${stats.clicks}</span>`,
+        `<span class="pill">${d.waClicks}: ${stats.waClicks}</span>`
+      ].join("");
+    }
+
+    (() => {
+      const stats = loadStats();
+      stats.visits += 1;
+      stats.lastVisit = new Date().toISOString();
+      stats.events.push({ name: "page_view", meta: { referrer: document.referrer || "direct" }, ts: stats.lastVisit });
+      saveStats(stats);
+      renderStats(stats);
+    })();
+
+    const toggleStatsBtn = document.getElementById("toggleStatsBtn");
+    const localStatsEl = document.getElementById("localStats");
+    if (toggleStatsBtn && localStatsEl) {
+      toggleStatsBtn.addEventListener("click", () => {
+        const isHidden = localStatsEl.style.display === "none";
+        localStatsEl.style.display = isHidden ? "flex" : "none";
+        toggleStatsBtn.textContent = isHidden ? I18N[currentLang].hideBtn : I18N[currentLang].showBtn;
+      });
+    }
+
+    const docPreview = document.getElementById("docPreview");
+    const tabBtns = [...document.querySelectorAll(".tab-btn")];
+    const checklistEl = document.getElementById("serviceChecklist");
+    const projectInput = document.getElementById("projectName");
+    const stageSelect = document.getElementById("stageSelect");
+    const commentInput = document.getElementById("commentInput");
+    const previewEl = document.getElementById("waPreview");
+    const waSendBtn = document.getElementById("waSendBtn");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function buildMessage() {
+      const d = I18N[currentLang];
+      const checked = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')];
+      const project = projectInput.value.trim() || d.noProject;
+      const stageText = d[stageSelect.value] || stageSelect.value;
+      const comment = commentInput.value.trim();
+
+      const lines = [
+        d.waHeader,
+        `${d.waObj}: ${project}`,
+        `${d.waStage}: ${stageText}`,
+        ""
+      ];
+
+      if (checked.length) {
+        lines.push(d.waQuestions);
+        checked.forEach((cb, i) => {
+          const q = d.questions[cb.value] || "";
+          lines.push(`${i + 1}. ${q}`);
+        });
+      } else {
+        lines.push(d.waFallback);
+      }
+
+      if (comment) lines.push("", `${d.waComment}: ${comment}`);
+      return lines.join("\n");
+    }
+
+    function updateWaRequest() {
+      const msg = buildMessage();
+      previewEl.textContent = msg;
+      waSendBtn.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "ru";
+      document.documentElement.lang = currentLang;
+      const d = I18N[currentLang];
+      document.title = d.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "footerTop") {
+          el.innerHTML = d[key];
+        } else if (d[key] !== undefined) {
+          el.textContent = d[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (d[key] !== undefined) el.placeholder = d[key];
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      if (toggleStatsBtn && localStatsEl) {
+        const isHidden = localStatsEl.style.display === "none";
+        toggleStatsBtn.textContent = isHidden ? d.showBtn : d.hideBtn;
+      }
+
+      docPreview.textContent = d.docs[activeDoc] || "";
+      renderStats(loadStats());
+      updateWaRequest();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDoc = btn.dataset.doc || "audit";
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        docPreview.textContent = I18N[currentLang].docs[activeDoc] || "";
+      });
+    });
+
+    document.querySelectorAll("[data-select-task]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-select-task");
+        const cb = checklistEl.querySelector(`input[type="checkbox"][value="${val}"]`);
+        if (cb) cb.checked = true;
+        updateWaRequest();
+        document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    [checklistEl, projectInput, stageSelect, commentInput].forEach((el) => {
+      el.addEventListener("input", updateWaRequest);
+      el.addEventListener("change", updateWaRequest);
+    });
+
+    checklistEl.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) {
+        trackEvent("checklist_toggle", { task: e.target.value, checked: e.target.checked });
+      }
+    });
+
+    waSendBtn.addEventListener("click", () => {
+      const checkedTasks = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.value);
+      trackEvent("whatsapp_click", { tasks: checkedTasks, stage: stageSelect.value, lang: currentLang });
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      const msg = buildMessage();
+      const d = I18N[currentLang];
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyStatus.textContent = d.copied;
+      } catch {
+        copyStatus.textContent = d.copyFail;
+      }
+      trackEvent("copy_wa_message", { lang: currentLang });
+    });
+
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      el.addEventListener("click", () => trackEvent(el.getAttribute("data-track")));
+    });
+
+    applyLanguage("ru");
+  </script>
+</body>
+</html>
