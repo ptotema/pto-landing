@@ -511,13 +511,16 @@
       <div class="card">
         <div class="analytics-bar">
           <div>
-            <strong>Локальный счётчик посещений и кликов</strong>
-            <div class="muted">Хранится в localStorage этого браузера (без внешних счётчиков)</div>
+            <strong>Статистика браузера</strong>
+            <div class="muted">Локальный счётчик посещений и кликов (localStorage)</div>
           </div>
-          <div class="analytics-metrics" id="localStats">
-            <span class="pill">Визиты: 0</span>
-            <span class="pill">Клики: 0</span>
-            <span class="pill">Переходы в WA: 0</span>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div class="analytics-metrics" id="localStats" style="display:none;">
+              <span class="pill">Визиты: 0</span>
+              <span class="pill">Клики: 0</span>
+              <span class="pill">Переходы в WA: 0</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="toggleStatsBtn">Показать</button>
           </div>
         </div>
       </div>
@@ -527,12 +530,13 @@
   <footer>
     <div class="container">
       <div><strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АСКО KZ</strong> · ПТО по ИКС, аудит рисков, дома и объекты на Алаколе</div>
-      <div style="margin-top:6px;">Перед публикацией замените <code>WA_PHONE</code> в скрипте ниже. Расценки носят ориентировочный характер.</div>
+      <div style="margin-top:6px;">
+        WhatsApp: <a href="https://wa.me/77021124355" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">+7 702 112 43 55</a> · Расценки носят ориентировочный характер.
+      </div>
     </div>
   </footer>
 
   <script>
-    // Замените на рабочий номер WhatsApp в международном формате без "+" и пробелов
     const WA_PHONE = "77021124355";
     const STORAGE_KEY = "asko_pto_analytics_v1";
 
@@ -607,7 +611,16 @@
       renderStats(stats);
     })();
 
-    // Вкладки примеров документов
+    const toggleStatsBtn = document.getElementById("toggleStatsBtn");
+    const localStatsEl = document.getElementById("localStats");
+    if (toggleStatsBtn && localStatsEl) {
+      toggleStatsBtn.addEventListener("click", () => {
+        const isHidden = localStatsEl.style.display === "none";
+        localStatsEl.style.display = isHidden ? "flex" : "none";
+        toggleStatsBtn.textContent = isHidden ? "Скрыть" : "Показать";
+      });
+    }
+
     const docPreview = document.getElementById("docPreview");
     const tabBtns = [...document.querySelectorAll(".tab-btn")];
     docPreview.textContent = DOC_SAMPLES.audit;
@@ -620,7 +633,6 @@
       });
     });
 
-    // Чек-бокс и WhatsApp
     const checklistEl = document.getElementById("serviceChecklist");
     const projectInput = document.getElementById("projectName");
     const stageSelect = document.getElementById("stageSelect");
