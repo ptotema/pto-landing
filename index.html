@@ -5,19 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>АSКОKZ — ПТО на ИКС-аутсорсинг, ППР, расценки и образцы | ТОО ASKOKZ</title>
   <meta name="description" content="ПТО на аутсорсе по ИКС, разработка ППР, базовые расценки, примеры смет и исполнительной документации, аудит рисков, дома и пансионаты на Алаколе. ТОО ASKOKZ." />
-
-  <!-- Open Graph / Превью для WhatsApp, Telegram и соцсетей -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="АSКОKZ — ПТО на ИКС-аутсорсинг, ППР и расценки" />
   <meta property="og:description" content="ПТО на аутсорсе по ИКС, разработка ППР, базовые расценки, примеры смет и исполнительной документации. ТОО ASKOKZ." />
   <meta property="og:url" content="https://pto-landing.vercel.app/" />
-<meta property="og:image" content="https://pto-landing.vercel.app/og-logo.jpg" />
-<meta property="og:image:width" content="1024" />
-<meta property="og:image:height" content="1024" />
-<meta name="twitter:image" content="https://pto-landing.vercel.app/og-logo.jpg" />
+  <meta property="og:image" content="https://pto-landing.vercel.app/og-logo.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:image" content="https://pto-landing.vercel.app/og-logo.jpg" />
   <style>
-  :root {
-    --bg: #0b1320;
+    :root {
+      --bg: #0b1320;
       --surface: #121d31;
       --surface-2: #182740;
       --ink: #eef4fb;
@@ -28,10 +26,8 @@
       --ok: #22c55e;
       --warn: #f59e0b;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -39,13 +35,7 @@
       color: var(--ink);
       line-height: 1.55;
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     header {
       position: sticky;
       top: 0;
@@ -54,287 +44,73 @@
       background: rgba(11, 19, 32, 0.88);
       border-bottom: 1px solid var(--line);
     }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      text-decoration: none;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-mark {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 auto;
-    }.brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #fff;
-  flex: 0 0 auto;
-}
-
-    .brand-text {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
+    .brand { text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 36px; height: 36px; flex: 0 0 auto; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; flex: 0 0 auto; }
+    .brand-text { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .brand strong { font-size: 20px; letter-spacing: 0.06em; }
     .brand span { font-size: 12px; color: var(--muted); }
-
-    nav {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
+    nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     nav a:hover { color: var(--ink); }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface-2);
-    }
-
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--ink);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: 0;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: 0.15s ease;
-    }
-
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: rgba(56, 189, 248, 0.2); color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; border: 0; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.15s ease; }
     .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061322; }
     .btn-primary:hover { filter: brightness(1.06); }
     .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
     .btn-ghost:hover { border-color: var(--accent); }
-
     section { padding: 52px 0; }
-
-    .hero {
-      padding: 56px 0 32px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
+    .hero { padding: 56px 0 32px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
     h1 { margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; }
     h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
     h3 { margin: 0 0 8px; font-size: 18px; }
-
     .lead { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
     .muted { color: var(--muted); }
-
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
     .kpi strong { display: block; font-size: 20px; color: var(--accent); }
     .kpi small { color: var(--muted); font-size: 12px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
+    .card-contractors {
+      background:
+        linear-gradient(90deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 165, 233, 0.10) 42%, rgba(56, 189, 248, 0.04) 100%),
+        var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-left: 5px solid #38bdf8;
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.12), 0 10px 28px rgba(2, 132, 199, 0.16);
     }
-.card-contractors {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(14, 165, 233, 0.05)) var(--surface);
-  border-color: rgba(56, 189, 248, 0.45);
-  border-left: 4px solid var(--accent);
-}
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-
-    .price-tag {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 6px 0 10px;
-    }
-
+    .price-tag { font-size: 24px; font-weight: 700; color: var(--accent); margin: 6px 0 10px; }
     .price-tag span { font-size: 13px; color: var(--muted); font-weight: 500; }
-
-    .list-clean {
-      margin: 0 0 16px;
-      padding-left: 18px;
-      color: var(--muted);
-      display: grid;
-      gap: 6px;
-      font-size: 14px;
-    }
-
-    .doc-preview {
-      background: #070d17;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #d6e6f8;
-      white-space: pre-wrap;
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
+    .list-clean { margin: 0 0 16px; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 14px; }
+    .doc-preview { background: #070d17; border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; color: #d6e6f8; white-space: pre-wrap; overflow-x: auto; margin-top: 12px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--muted);
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-    }
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
+    .tab-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 13px; }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: var(--ink); }
     .checklist { display: grid; gap: 10px; margin: 14px 0 18px; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
+    .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; transition: border-color 0.15s ease; }
     .check-item:hover { border-color: var(--accent); }
     .check-item input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); }
     .check-item strong { display: block; font-size: 14px; }
     .check-item span { display: block; font-size: 12px; color: var(--muted); }
-
-    .fields {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 12px; color: var(--muted); }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14px;
-    }
-
-    .preview-box {
-      background: #070d17;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      color: #d6e6f8;
-      margin-bottom: 14px;
-      max-height: 310px;
-      overflow-y: auto;
-    }
-
+    .field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; }
+    .preview-box { background: #070d17; border: 1px dashed rgba(56, 189, 248, 0.45); border-radius: 10px; padding: 12px; font-size: 13px; white-space: pre-wrap; color: #d6e6f8; margin-bottom: 14px; max-height: 310px; overflow-y: auto; }
     .status-note { font-size: 12px; color: var(--ok); min-height: 18px; margin-top: 8px; }
-
-    .analytics-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .analytics-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .analytics-metrics { display: flex; flex-wrap: wrap; gap: 12px; }
-    .pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
+    .pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
       .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .kpi-grid, .fields { grid-template-columns: 1fr; }
@@ -344,13 +120,12 @@
 <body>
   <header>
     <div class="container nav">
-     
-       <a class="brand" href="#top" data-track="brand_click">
-          <img src="logo-ny.png" alt="ASKOKZ" class="brand-logo" />
-          <div class="brand-text">
-            <strong>АSКОKZ</strong>
-            <span data-i18n="brandSub">ТОО ASKOKZ · ПТО по ИКС</span>
-          </div>   
+      <a class="brand" href="#top" data-track="brand_click">
+        <img src="logo-ny.png" alt="ASKOKZ" class="brand-logo" />
+        <div class="brand-text">
+          <strong>АSКОKZ</strong>
+          <span data-i18n="brandSub">ТОО ASKOKZ · ПТО по ИКС</span>
+        </div>
       </a>
       <nav>
         <a href="#pricing" data-track="nav_pricing" data-i18n="navPricing">Расценки</a>
@@ -372,9 +147,7 @@
         <div class="badge" data-i18n="badge">ПТО ИКС · Разработка ППР · Без производства МК</div>
         <h1 data-i18n="heroTitle">ПТО на аутсорсе по ИКС, ППР, аудит рисков и сопровождение объекта</h1>
         <p class="lead" data-i18n="heroLead">
-          Сразу показываем базовые расценки и образцы документов, чтобы вы понимали порядок цифр до звонка.
-          Разбираем проекты по ИКС (стоит ли браться за объём, где ошибки), разрабатываем ППР, а в частном секторе
-          сопровождаем дома, коттеджи и пансионаты на Алаколе.
+          Сразу показываем базовые расценки и образцы документов, чтобы вы понимали порядок цифр до звонка. Разбираем проекты по ИКС (стоит ли браться за объём, где ошибки), разрабатываем ППР, а в частном секторе сопровождаем дома, коттеджи и пансионаты на Алаколе.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#request" data-track="hero_wa_scroll" data-i18n="heroBtnWa">Собрать вопросы в WhatsApp</a>
@@ -395,7 +168,6 @@
           </div>
         </div>
       </div>
-
       <aside class="card">
         <h3 data-i18n="asideTitle">Зачем нужен разбор до старта</h3>
         <p class="muted" style="margin-top:0;" data-i18n="asideLead">
@@ -428,7 +200,6 @@
             Выбрать в чек-боксе
           </button>
         </div>
-
         <div class="card">
           <h3 data-i18n="p2Title">ПТО на аутсорсе и ППР (ИКС)</h3>
           <div class="price-tag"><span data-i18n="from">от</span> 250 000 ₸ <span data-i18n="p2Unit">/ мес</span></div>
@@ -441,7 +212,6 @@
             Выбрать в чек-боксе
           </button>
         </div>
-
         <div class="card">
           <h3 data-i18n="p3Title">Дома, коттеджи и Алаколь</h3>
           <div class="price-tag"><span data-i18n="from">от</span> 85 000 ₸ <span data-i18n="p3Unit">/ этап или ревизия</span></div>
@@ -460,7 +230,6 @@
     <section id="samples" class="container">
       <h2 data-i18n="samplesTitle">Примеры смет, аудита и документов</h2>
       <p class="lead" data-i18n="samplesLead">Короткие образцы формата, в котором мы выдаём разбор, ППР и комплекты закрытия.</p>
-
       <div class="card">
         <div class="tabs" role="tablist">
           <button class="tab-btn active" type="button" data-doc="audit" data-track="doc_audit" data-i18n="tabAudit">Пример акта аудита рисков</button>
@@ -470,14 +239,16 @@
         <div class="doc-preview" id="docPreview"></div>
       </div>
     </section>
-<section id="for-contractors" class="container" style="padding-top: 12px; padding-bottom: 12px;">
-        <div class="card card-contractors">
-          <h3 data-i18n="contractorsTitle">Зачем этот лендинг подрядчикам</h3>
-          <p class="muted" style="margin-bottom: 0;" data-i18n="contractorsText">
-            Быстрый фильтр до договора и разгрузка ПТО по ИКС: за пару минут видны ориентиры цен, формат аудита рисков и ППР, а чек-бокс сразу собирает точные вопросы в WhatsApp — без лишних созвонов, найма в штат на пиках и убыточных объёмов.
-          </p>
-        </div>
-      </section>
+
+    <section id="for-contractors" class="container" style="padding-top: 12px; padding-bottom: 12px;">
+      <div class="card card-contractors">
+        <h3 data-i18n="contractorsTitle">Зачем этот лендинг подрядчикам</h3>
+        <p class="muted" style="margin-bottom: 0;" data-i18n="contractorsText">
+          Быстрый фильтр до договора и разгрузка ПТО по ИКС: за пару минут видны ориентиры цен, формат аудита рисков и ППР, а чек-бокс сразу собирает точные вопросы в WhatsApp — без лишних созвонов, найма в штат на пиках и убыточных объёмов.
+        </p>
+      </div>
+    </section>
+
     <section id="private" class="container">
       <h2 data-i18n="privateTitle">Частный сектор: дома, коттеджи и пансионаты на Алаколе</h2>
       <div class="grid-2">
@@ -497,9 +268,8 @@
     </section>
 
     <section id="request" class="container">
-      <h2>Чек-бокс задач и отправка в WhatsApp</h2>
+      <h2 data-i18n="reqTitle">Чек-бокс задач и отправка в WhatsApp</h2>
       <p class="lead" data-i18n="reqLead">Отметьте нужные пункты — сообщение с чёткими вопросами по заданиям соберётся автоматически.</p>
-
       <div class="grid-2">
         <div class="card">
           <h3 data-i18n="step1">1. Выберите задачи</h3>
@@ -511,7 +281,6 @@
                 <span data-i18n="c1Sub">Риски, нагрузка на ПТО и рентабельность до договора</span>
               </div>
             </label>
-
             <label class="check-item">
               <input type="checkbox" value="ppr_dev" checked />
               <div>
@@ -519,7 +288,6 @@
                 <span data-i18n="c2Sub">Проекты производства работ под согласование и монтаж</span>
               </div>
             </label>
-
             <label class="check-item">
               <input type="checkbox" value="errors_rd" />
               <div>
@@ -527,7 +295,6 @@
                 <span data-i18n="c3Sub">Расхождения между чертежами, ТЗ, материалами и фактом</span>
               </div>
             </label>
-
             <label class="check-item">
               <input type="checkbox" value="exec_docs" />
               <div>
@@ -535,7 +302,6 @@
                 <span data-i18n="c4Sub">АОСР, схемы, журналы, акты; геосъёмка — через лицензированных партнёров</span>
               </div>
             </label>
-
             <label class="check-item">
               <input type="checkbox" value="private_house" />
               <div>
@@ -543,7 +309,6 @@
                 <span data-i18n="c5Sub">Аудит сметы бригады, контроль этапов и инженерных вводов</span>
               </div>
             </label>
-
             <label class="check-item">
               <input type="checkbox" value="alakol_resort" />
               <div>
@@ -552,7 +317,6 @@
               </div>
             </label>
           </div>
-
           <div class="fields">
             <div class="field">
               <label for="projectName" data-i18n="lblProject">Объект / локация</label>
@@ -572,7 +336,6 @@
             </div>
           </div>
         </div>
-
         <div class="card">
           <h3 data-i18n="step2">2. Готовое сообщение для WhatsApp</h3>
           <div class="preview-box" id="waPreview"></div>
@@ -607,7 +370,8 @@
     <div class="container">
       <div data-i18n="footerTop"><strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АSКОKZ</strong> · ПТО по ИКС, ППР, аудит рисков, дома и объекты на Алаколе</div>
       <div style="margin-top:6px;">
-        WhatsApp: <a href="https://wa.me/77021124355" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">+7 702 112 43 55</a> · <span data-i18n="footerNote">Расценки ориентировочные · Геодезическая съёмка — по субподряду / заказчиком.</span>
+        WhatsApp: <a href="https://wa.me/77021124355" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">+7 702 112 43 55</a> ·
+        <span data-i18n="footerNote">Расценки ориентировочные · Геодезическая съёмка — по субподряду / заказчиком.</span>
       </div>
     </div>
   </footer>
@@ -667,6 +431,8 @@
         tabAudit: "Пример акта аудита рисков",
         tabEstimate: "Пример сметы на ПТО / ППР",
         tabExec: "Состав ППР и исполнительного пакета",
+        contractorsTitle: "Зачем этот лендинг подрядчикам",
+        contractorsText: "Быстрый фильтр до договора и разгрузка ПТО по ИКС: за пару минут видны ориентиры цен, формат аудита рисков и ППР, а чек-бокс сразу собирает точные вопросы в WhatsApp — без лишних созвонов, найма в штат на пиках и убыточных объёмов.",
         privateTitle: "Частный сектор: дома, коттеджи и пансионаты на Алаколе",
         houseTitle: "Дома и коттеджи",
         houseText: "Разбираем сметы до старта, выявляем завышения и скрытые допработы, проверяем вводы коммуникаций и приёмку этапов.",
@@ -707,7 +473,7 @@
         visits: "Визиты",
         clicks: "Клики",
         waClicks: "Переходы в WA",
-        footerTop: "<strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АSКО KZ</strong> · ПТО по ИКС, ППР, аудит рисков, дома и объекты на Алаколе",
+        footerTop: "<strong>ТОО «ASKOKZ»</strong> · Бренд <strong>АSКОKZ</strong> · ПТО по ИКС, ППР, аудит рисков, дома и объекты на Алаколе",
         footerNote: "Расценки ориентировочные · Геодезическая съёмка — по субподряду / заказчиком.",
         waHeader: "Здравствуйте ASKOKZ! Нужен разбор РД /по данному проекту.",
         waObj: "Объект / локация",
@@ -800,6 +566,8 @@
         tabAudit: "Тәуекел аудиті актісінің үлгісі",
         tabEstimate: "ПТО / ӨЖЖ смета үлгісі",
         tabExec: "ӨЖЖ және атқарушы пакет құрамы",
+        contractorsTitle: "Бұл лендинг мердігерлерге не үшін керек",
+        contractorsText: "Шартқа дейінгі жылдам сүзгі және ИКС бойынша ПТО жүктемесін азайту: баға бағдары, тәуекел аудиті мен ӨЖЖ форматы бірден көрінеді, ал чек-бокс WhatsApp-қа нақты сұрақ жинайды — артық қоңыраусыз, қауырт кезде штатқа алмай және тиімсіз көлемсіз.",
         privateTitle: "Жеке сектор: үйлер, коттедждер және Алакөлдегі пансионаттар",
         houseTitle: "Үйлер мен коттедждер",
         houseText: "Бастамас бұрын сметаны талдаймыз, артық шығындарды анықтаймыз, желі кірістері мен кезеңдерді қабылдауды тексереміз.",
@@ -889,18 +657,14 @@
 
     function loadStats() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-          visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: []
-        };
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: [] };
       } catch {
         return { visits: 0, clicks: 0, waClicks: 0, lastVisit: null, events: [] };
       }
     }
-
     function saveStats(stats) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
     }
-
     function trackEvent(name, meta = {}) {
       const stats = loadStats();
       stats.clicks += 1;
@@ -910,7 +674,6 @@
       saveStats(stats);
       renderStats(stats);
     }
-
     function renderStats(stats) {
       const el = document.getElementById("localStats");
       if (!el) return;
@@ -921,7 +684,6 @@
         `<span class="pill">${d.waClicks}: ${stats.waClicks}</span>`
       ].join("");
     }
-
     (() => {
       const stats = loadStats();
       stats.visits += 1;
@@ -958,14 +720,12 @@
       const project = projectInput.value.trim() || d.noProject;
       const stageText = d[stageSelect.value] || stageSelect.value;
       const comment = commentInput.value.trim();
-
       const lines = [
         d.waHeader,
         `${d.waObj}: ${project}`,
         `${d.waStage}: ${stageText}`,
         ""
       ];
-
       if (checked.length) {
         lines.push(d.waQuestions);
         checked.forEach((cb, i) => {
@@ -975,7 +735,6 @@
       } else {
         lines.push(d.waFallback);
       }
-
       if (comment) lines.push("", `${d.waComment}: ${comment}`);
       return lines.join("\n");
     }
@@ -991,7 +750,6 @@
       document.documentElement.lang = currentLang;
       const d = I18N[currentLang];
       document.title = d.title;
-
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (key === "footerTop") {
@@ -1000,21 +758,17 @@
           el.textContent = d[key];
         }
       });
-
       document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
         const key = el.getAttribute("data-i18n-ph");
         if (d[key] !== undefined) el.placeholder = d[key];
       });
-
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
-
       if (toggleStatsBtn && localStatsEl) {
         const isHidden = localStatsEl.style.display === "none";
         toggleStatsBtn.textContent = isHidden ? d.showBtn : d.hideBtn;
       }
-
       docPreview.textContent = d.docs[activeDoc] || "";
       renderStats(loadStats());
       updateWaRequest();
@@ -1023,7 +777,6 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
-
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeDoc = btn.dataset.doc || "audit";
@@ -1032,7 +785,6 @@
         docPreview.textContent = I18N[currentLang].docs[activeDoc] || "";
       });
     });
-
     document.querySelectorAll("[data-select-task]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.getAttribute("data-select-task");
@@ -1042,23 +794,19 @@
         document.getElementById("request").scrollIntoView({ behavior: "smooth" });
       });
     });
-
     [checklistEl, projectInput, stageSelect, commentInput].forEach((el) => {
       el.addEventListener("input", updateWaRequest);
       el.addEventListener("change", updateWaRequest);
     });
-
     checklistEl.addEventListener("change", (e) => {
       if (e.target.matches('input[type="checkbox"]')) {
         trackEvent("checklist_toggle", { task: e.target.value, checked: e.target.checked });
       }
     });
-
     waSendBtn.addEventListener("click", () => {
       const checkedTasks = [...checklistEl.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.value);
       trackEvent("whatsapp_click", { tasks: checkedTasks, stage: stageSelect.value, lang: currentLang });
     });
-
     copyMsgBtn.addEventListener("click", async () => {
       const msg = buildMessage();
       const d = I18N[currentLang];
@@ -1070,11 +818,9 @@
       }
       trackEvent("copy_wa_message", { lang: currentLang });
     });
-
     document.querySelectorAll("[data-track]").forEach((el) => {
       el.addEventListener("click", () => trackEvent(el.getAttribute("data-track")));
     });
-
     applyLanguage("ru");
   </script>
 </body>
